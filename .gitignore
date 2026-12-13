@@ -1,0 +1,18 @@
+# Raw local backup media archive (kept locally; curated & gallery assets are in public/)
+/assets/
+
+# Packaged local zip archive (rebuild anytime from wordpress/wp-content/themes/wakirike-modern)
+wakirike-modern.zip
+
+# WordPress core, config, logs, and local uploads (never commit wp-config.php or WP core)
+wordpress/*
+!wordpress/wp-content/
+wordpress/wp-content/*
+!wordpress/wp-content/themes/
+wordpress/wp-content/themes/*
+!wordpress/wp-content/themes/wakirike-modern/
+
+# OS / Editor files
+.DS_Store
+Thumbs.db
+*.log

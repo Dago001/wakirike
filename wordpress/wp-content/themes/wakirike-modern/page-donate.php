@@ -79,7 +79,7 @@ $presets        = ['₦1,000', '₦5,000', '₦10,000', '₦20,000', '₦50,000'
           </div>
         </div>
 
-        <div class="report-card" style="margin-bottom:1rem;">
+        <div class="report-card" style="margin-bottom:0;">
           <div class="report-icon">CHQ</div>
           <div class="report-info">
             <h3>Cheque Drop-Off / Pickup</h3>
@@ -89,10 +89,6 @@ $presets        = ['₦1,000', '₦5,000', '₦10,000', '₦20,000', '₦50,000'
             </div>
           </div>
         </div>
-
-        <p style="font-size:0.88rem; color:var(--wdc-muted); margin-bottom:0;">
-          Admin tip: Paste your live Paystack or PayPal checkout link under <strong>Appearance &rarr; Customize &rarr; Wakirike Identity &amp; Contact</strong> to activate instant online checkout. For international transfers, email <a href="mailto:<?php echo esc_attr($wdc_email); ?>"><strong><?php echo esc_html($wdc_email); ?></strong></a>.
-        </p>
       </div>
     </div>
   </div>

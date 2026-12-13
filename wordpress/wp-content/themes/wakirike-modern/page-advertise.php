@@ -7,15 +7,16 @@
 declare(strict_types=1);
 
 $submitted = false;
+$form_error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_advert_nonce'])) {
     if (wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wdc_advert_nonce'])), 'wdc_advert_action')) {
         $name    = sanitize_text_field(wp_unslash($_POST['adv_name'] ?? ''));
         $email   = sanitize_email(wp_unslash($_POST['adv_email'] ?? ''));
         $package = sanitize_text_field(wp_unslash($_POST['adv_package'] ?? ''));
-        if ($name !== '' && $email !== '') {
-            $to = get_theme_mod('wdc_email', 'info@wakirike.org');
-            @wp_mail($to, '[WDC Advert Inquiry] ' . $package, "Advertiser: {$name} <{$email}>\nPackage: {$package}");
-            $submitted = true;
+        if ($name !== '' && is_email($email)) {
+            $submitted = wdc_send_safe_form_email('[WDC Advert Inquiry] ' . $package, $name, $email, "Advertiser: {$name} <{$email}>\nPackage: {$package}");
+        } else {
+            $form_error = 'Please enter your name/organization and a valid email address.';
         }
     }
 }
@@ -119,8 +120,11 @@ $packages = [
         <h2 style="margin-bottom:1rem;">Book an Advert / Sponsorship</h2>
         <?php if ($submitted) : ?>
           <div class="notice-success" role="status">Thank you! Your advert/sponsorship request has been received. Our team will contact you shortly.</div>
+        <?php elseif ($form_error !== '') : ?>
+          <div class="notice-success" style="background:#fef2f2; border-color:#fca5a5; color:#991b1b;" role="alert"><?php echo esc_html($form_error); ?></div>
         <?php endif; ?>
         <?php wp_nonce_field('wdc_advert_action', 'wdc_advert_nonce'); ?>
+        <input type="text" name="wdc_website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; opacity:0;">
 
         <div class="form-row">
           <label for="adv_name">Full Name / Organization</label>

@@ -7,6 +7,7 @@
 declare(strict_types=1);
 
 $submitted = false;
+$form_error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_contact_nonce'])) {
     if (wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wdc_contact_nonce'])), 'wdc_contact_action')) {
         $name    = sanitize_text_field(wp_unslash($_POST['wdc_name'] ?? ''));
@@ -14,10 +15,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_contact_nonce']))
         $subject = sanitize_text_field(wp_unslash($_POST['wdc_subject'] ?? 'General Inquiry'));
         $message = sanitize_textarea_field(wp_unslash($_POST['wdc_message'] ?? ''));
 
-        if ($name !== '' && $email !== '' && $message !== '') {
-            $to = get_theme_mod('wdc_email', 'info@wakirike.org');
-            @wp_mail($to, '[WDC Website] ' . $subject, "From: {$name} <{$email}>\n\n{$message}");
-            $submitted = true;
+        if ($name !== '' && is_email($email) && $message !== '') {
+            $submitted = wdc_send_safe_form_email('[WDC Website] ' . $subject, $name, $email, "From: {$name} <{$email}>\n\n{$message}");
+        } else {
+            $form_error = 'Please enter your name, a valid email address, and a message.';
         }
     }
 }
@@ -69,9 +70,12 @@ $offices = [
         <h2 style="margin-bottom:1rem;">Send Us a Message</h2>
         <?php if ($submitted) : ?>
           <div class="notice-success" role="status">Thank you! Your message has been received by the Wakirike Development Coalition team.</div>
+        <?php elseif ($form_error !== '') : ?>
+          <div class="notice-success" style="background:#fef2f2; border-color:#fca5a5; color:#991b1b;" role="alert"><?php echo esc_html($form_error); ?></div>
         <?php endif; ?>
 
         <?php wp_nonce_field('wdc_contact_action', 'wdc_contact_nonce'); ?>
+        <input type="text" name="wdc_website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; opacity:0;">
 
         <div class="form-row">
           <label for="wdc_name">Full Name</label>

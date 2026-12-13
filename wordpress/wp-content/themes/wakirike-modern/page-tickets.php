@@ -7,15 +7,17 @@
 declare(strict_types=1);
 
 $submitted = false;
+$form_error = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_ticket_nonce'])) {
     if (wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wdc_ticket_nonce'])), 'wdc_ticket_action')) {
-        $name = sanitize_text_field(wp_unslash($_POST['t_name'] ?? ''));
+        $name  = sanitize_text_field(wp_unslash($_POST['t_name'] ?? ''));
         $email = sanitize_email(wp_unslash($_POST['t_email'] ?? ''));
-        $role = sanitize_text_field(wp_unslash($_POST['t_role'] ?? 'Attendee'));
-        if ($name !== '' && $email !== '') {
-            $to = get_theme_mod('wdc_email', 'info@wakirike.org');
-            @wp_mail($to, '[WDC Unity Concert Registration] ' . $role, "Name: {$name}\nEmail: {$email}\nRole: {$role}");
-            $submitted = true;
+        $phone = sanitize_text_field(wp_unslash($_POST['t_phone'] ?? ''));
+        $role  = sanitize_text_field(wp_unslash($_POST['t_role'] ?? 'Attendee'));
+        if ($name !== '' && is_email($email)) {
+            $submitted = wdc_send_safe_form_email('[WDC Unity Concert Registration] ' . $role, $name, $email, "Name: {$name}\nEmail: {$email}\nPhone: {$phone}\nRole: {$role}");
+        } else {
+            $form_error = 'Please enter your full name and a valid email address.';
         }
     }
 }
@@ -50,8 +52,11 @@ get_header();
       <h2 style="margin-bottom:1rem;">Register / Reserve Free Ticket</h2>
       <?php if ($submitted) : ?>
         <div class="notice-success" role="status">Registration received! Thank you for joining Wakirike Unity Concert — we will email event updates to you.</div>
+      <?php elseif ($form_error !== '') : ?>
+        <div class="notice-success" style="background:#fef2f2; border-color:#fca5a5; color:#991b1b;" role="alert"><?php echo esc_html($form_error); ?></div>
       <?php endif; ?>
       <?php wp_nonce_field('wdc_ticket_action', 'wdc_ticket_nonce'); ?>
+      <input type="text" name="wdc_website" value="" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute; left:-9999px; opacity:0;">
 
       <div class="form-row">
         <label for="t_name">Full Name</label>

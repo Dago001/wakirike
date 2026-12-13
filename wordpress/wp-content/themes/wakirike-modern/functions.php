@@ -96,9 +96,17 @@ function wdc_customize_register(WP_Customize_Manager $wp_customize): void {
     ];
 
     foreach ($fields as $key => [$label, $default]) {
+        $sanitizer = 'sanitize_text_field';
+        if ($key === 'wdc_email') {
+            $sanitizer = 'sanitize_email';
+        } elseif (str_ends_with($key, '_url')) {
+            $sanitizer = 'esc_url_raw';
+        } elseif ($key === 'wdc_youtube_video_id') {
+            $sanitizer = 'wdc_sanitize_youtube_id';
+        }
         $wp_customize->add_setting($key, [
             'default'           => $default,
-            'sanitize_callback' => 'sanitize_text_field',
+            'sanitize_callback' => $sanitizer,
         ]);
         $wp_customize->add_control($key, [
             'label'   => __($label, 'wakirike-modern'),
@@ -147,6 +155,58 @@ function wdc_customize_register(WP_Customize_Manager $wp_customize): void {
     }
 }
 add_action('customize_register', 'wdc_customize_register');
+
+/**
+ * Production Security Hardening.
+ */
+remove_action('wp_head', 'wp_generator');
+add_filter('xmlrpc_enabled', '__return_false');
+
+function wdc_security_headers(): void {
+    if (is_admin() || headers_sent()) {
+        return;
+    }
+    header('X-Content-Type-Options: nosniff');
+    header('X-Frame-Options: SAMEORIGIN');
+    header('Referrer-Policy: strict-origin-when-cross-origin');
+    header('Permissions-Policy: geolocation=(), microphone=(), camera=()');
+}
+add_action('send_headers', 'wdc_security_headers');
+
+/**
+ * Strict YouTube 11-character video ID sanitizer.
+ */
+function wdc_sanitize_youtube_id(string $value): string {
+    $value = trim($value);
+    return preg_match('/^[A-Za-z0-9_-]{11}$/', $value) ? $value : '';
+}
+
+/**
+ * Safe form submission mailer with honeypot bot check, strict email validation,
+ * and header-injection stripping.
+ */
+function wdc_send_safe_form_email(string $subject, string $from_name, string $from_email, string $body): bool {
+    // Honeypot: bots fill hidden wdc_website field; silently pretend success
+    if (!empty($_POST['wdc_website'])) {
+        return true;
+    }
+    $clean_email = sanitize_email($from_email);
+    if (!is_email($clean_email)) {
+        return false;
+    }
+    $clean_name    = preg_replace('/[\r\n]+/', ' ', sanitize_text_field($from_name));
+    $clean_subject = preg_replace('/[\r\n]+/', ' ', sanitize_text_field($subject));
+    $to            = sanitize_email((string) get_theme_mod('wdc_email', 'info@wakirike.org'));
+    if (!is_email($to)) {
+        $to = 'info@wakirike.org';
+    }
+    $headers = [
+        'Content-Type: text/plain; charset=UTF-8',
+        'Reply-To: ' . $clean_name . ' <' . $clean_email . '>',
+    ];
+    @wp_mail($to, $clean_subject, $body, $headers);
+    return true;
+}
 
 /**
  * Use Wakirike square logo as default Site Icon / Favicon (overrides WordPress "W" icon).

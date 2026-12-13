@@ -10,6 +10,8 @@
 img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=wp-img-auto-sizes-contain-inline-css */
 </style>
+<link rel='stylesheet' id='givewp-campaign-blocks-fonts-css' href='https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&#038;display=swap' media='all' />
+ 
 <style id="wp-emoji-styles-inline-css">
 
 	img.wp-smiley, img.emoji {
@@ -41,10 +43,27 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 /*# sourceURL=global-styles-inline-css */
 </style>
 
+<link rel='stylesheet' id='give-styles-css' href='/wp-content/plugins/give/build/assets/dist/css/give.css?ver=4.21.0.1' media='all' />
+<link rel='stylesheet' id='givewp-design-system-foundation-css' href='/wp-content/plugins/give/build/assets/dist/css/design-system/foundation.css?ver=1.2.0' media='all' />
 <link rel='stylesheet' id='wdc-google-fonts-css' href='https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&#038;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&#038;display=swap' media='all' />
 <link rel='stylesheet' id='wdc-style-css' href='/wp-content/themes/wakirike-modern/style.css?ver=1.0.0' media='all' />
+<script id="jquery-core-js" src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0"></script>
+<script id="wp-hooks-js" src="/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
+<script id="wp-i18n-js" src="/wp-includes/js/dist/i18n.min.js?ver=1dfe7db3940c23ea9216"></script>
+<script id="wp-i18n-js-after">
+wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
+//# sourceURL=wp-i18n-js-after
+</script>
+<script id="give-js-extra">
+var give_global_vars = {"ajaxurl":"/wp-admin/admin-ajax.php","checkout_nonce":"339a7f87ab","currency":"USD","currency_sign":"$","currency_pos":"before","thousands_separator":",","decimal_separator":".","no_gateway":"Please select a payment method.","bad_minimum":"The minimum custom donation amount for this form is","bad_maximum":"The maximum custom donation amount for this form is","general_loading":"Loading...","purchase_loading":"Please Wait...","textForOverlayScreen":"\u003Ch3\u003EProcessing...\u003C/h3\u003E\u003Cp\u003EThis will only take a second!\u003C/p\u003E","number_decimals":"0","is_test_mode":"","give_version":"4.21.0.1","magnific_options":{"main_class":"give-modal","close_on_bg_click":false},"form_translation":{"payment-mode":"Please select payment mode.","give_first":"Please enter your first name.","give_last":"Please enter your last name.","give_email":"Please enter a valid email address.","give_user_login":"Invalid email address or username.","give_user_pass":"Enter a password.","give_user_pass_confirm":"Enter the password confirmation.","give_agree_to_terms":"You must agree to the terms and conditions."},"confirm_email_sent_message":"Please check your email and click on the link to access your complete donation history.","ajax_vars":{"ajaxurl":"/wp-admin/admin-ajax.php","ajaxNonce":"0ab4e78b39","loading":"Loading","select_option":"Please select an option","default_gateway":"manual","permalinks":"1","number_decimals":0},"cookie_hash":"11de94194d6a4c3185c91065793a8967","session_nonce_cookie_name":"wp-give_session_reset_nonce_11de94194d6a4c3185c91065793a8967","session_cookie_name":"wp-give_session_11de94194d6a4c3185c91065793a8967","delete_session_nonce_cookie":"0"};
+var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"};
+//# sourceURL=give-js-extra
+</script>
+<script id="give-js" src="/wp-content/plugins/give/build/assets/dist/js/give.js?ver=e1bebd2c1c8e690ba0cd"></script>
 <link rel="https://api.w.org/" href="/wp-json/" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="/xmlrpc.php?rsd" />
 <meta name="generator" content="WordPress 7.2" />
+<meta name="generator" content="Give v4.21.0.1" />
 <link rel="icon" href="/wp-content/themes/wakirike-modern/assets/images/favicon-wakirike.png?v=1.0.0" sizes="32x32" />
 <link rel="icon" href="/wp-content/themes/wakirike-modern/assets/images/favicon-wakirike.png?v=1.0.0" sizes="192x192" />
 <link rel="apple-touch-icon" href="/wp-content/themes/wakirike-modern/assets/images/favicon-wakirike.png?v=1.0.0" />
@@ -188,9 +207,120 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
   </div>
 </footer>
 
+    <aside
+      class="wdc-popup"
+      data-wdc-popup
+      data-popup-version="wdc-update-2026-1"
+      aria-label="Wakirike Updates Notification"
+      aria-hidden="true"
+    >
+      <div class="wdc-popup-accent"></div>
+      <button class="wdc-popup-close" type="button" data-popup-close aria-label="Dismiss update notification">&times;</button>
+      <div class="wdc-popup-body">
+        <span class="wdc-popup-badge">New Update • Live Broadcast</span>
+        <h3>Wàkìrìkè Sè Radio &amp; Latest Coalition Updates</h3>
+        <p>Tune in to Wàkìrìkè Sè Internet Radio live, explore our 92-photo community gallery, or read the latest news from Wakirike Development Coalition.</p>
+        <div class="wdc-popup-actions">
+                      <a class="btn btn-primary" href="/media/">Listen Live &amp; Watch Videos</a>
+                                <a class="btn btn-outline" href="/news/">Latest News</a>
+                  </div>
+      </div>
+    </aside>
+
+    <button class="wdc-popup-bell" type="button" data-popup-open aria-label="View latest Wakirike updates" title="Latest Wakirike Updates">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+      </svg>
+      <span>Updates</span>
+      <span class="wdc-popup-dot" aria-hidden="true"></span>
+    </button>
+
 <script type="speculationrules">
 {"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/wakirike-modern/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
 </script>
+<script id="wp-importmap" type="importmap">
+{"imports":{"@wordpress/video-conversion/worker":"/wp-includes/js/dist/script-modules/video-conversion/worker.min.js?ver=fa777d9ac60940d2e501","@wordpress/vips/worker":"/wp-includes/js/dist/script-modules/vips/worker.min.js?ver=f731e8a2508597df70e0"}}
+</script>
+<script id="react-js" src="/wp-includes/js/dist/vendor/react.min.js?ver=18.3.1.1"></script>
+<script id="react-jsx-runtime-js" src="/wp-includes/js/dist/vendor/react-jsx-runtime.min.js?ver=18.3.1"></script>
+<script id="wp-private-apis-js" src="/wp-includes/js/dist/private-apis.min.js?ver=0286c29a68e664667316"></script>
+<script id="wp-url-js" src="/wp-includes/js/dist/url.min.js?ver=3533885da07b0c3f7107"></script>
+<script id="wp-api-fetch-js" src="/wp-includes/js/dist/api-fetch.min.js?ver=6cf932e67c46d9f2e92d"></script>
+<script id="wp-api-fetch-js-after">
+wp.apiFetch.use( wp.apiFetch.createRootURLMiddleware( "/wp-json/" ) );
+wp.apiFetch.nonceMiddleware = wp.apiFetch.createNonceMiddleware( "df3c886ef5" );
+wp.apiFetch.use( wp.apiFetch.nonceMiddleware );
+wp.apiFetch.use( wp.apiFetch.mediaUploadMiddleware );
+wp.apiFetch.nonceEndpoint = "/wp-admin/admin-ajax.php?action=rest-nonce";
+(function(){if(!window.wp||!wp.apiFetch||!wp.apiFetch.use){return;}wp.apiFetch.use(function(options,next){var p=String((options&&(options.path||options.url))||"");try{var u=new URL(p,window.location.origin);p=(u.pathname||"")+(u.search||"");}catch(e){}if(p.indexOf("/wp/v2/users/me")!==-1){return Promise.resolve(null);}return next(options);});})();
+//# sourceURL=wp-api-fetch-js-after
+</script>
+<script id="react-dom-js" src="/wp-includes/js/dist/vendor/react-dom.min.js?ver=18.3.1.1"></script>
+<script id="wp-dom-ready-js" src="/wp-includes/js/dist/dom-ready.min.js?ver=3fe927cab37bf38d6a23"></script>
+<script id="wp-a11y-js" src="/wp-includes/js/dist/a11y.min.js?ver=31c6cec5a4ff7aff483d"></script>
+<script id="wp-blob-js" src="/wp-includes/js/dist/blob.min.js?ver=c7582a735ddd2edc9731"></script>
+<script id="wp-block-serialization-default-parser-js" src="/wp-includes/js/dist/block-serialization-default-parser.min.js?ver=a0e2ba375c6aaa78a363"></script>
+<script id="wp-autop-js" src="/wp-includes/js/dist/autop.min.js?ver=79bd31ed7de4b0a8ebad"></script>
+<script id="wp-deprecated-js" src="/wp-includes/js/dist/deprecated.min.js?ver=fe587bac92b7d0ef760e"></script>
+<script id="wp-dom-js" src="/wp-includes/js/dist/dom.min.js?ver=7d3dc66e67257499cfc2"></script>
+<script id="wp-escape-html-js" src="/wp-includes/js/dist/escape-html.min.js?ver=87ebe53e97bba59805a5"></script>
+<script id="wp-element-js" src="/wp-includes/js/dist/element.min.js?ver=5a4b1aa0e42aad8ef7db"></script>
+<script id="wp-is-shallow-equal-js" src="/wp-includes/js/dist/is-shallow-equal.min.js?ver=7ad271045c1fe60f5496"></script>
+<script id="wp-keycodes-js" src="/wp-includes/js/dist/keycodes.min.js?ver=73137a5f59fa0d89f095"></script>
+<script id="wp-priority-queue-js" src="/wp-includes/js/dist/priority-queue.min.js?ver=6c0aa59b65d55dfd509b"></script>
+<script id="wp-undo-manager-js" src="/wp-includes/js/dist/undo-manager.min.js?ver=4554fce6276d8910a4ae"></script>
+<script id="wp-compose-js" src="/wp-includes/js/dist/compose.min.js?ver=2c882cef80a075bd7c3d"></script>
+<script id="wp-redux-routine-js" src="/wp-includes/js/dist/redux-routine.min.js?ver=acca2b4857d83ad1790e"></script>
+<script id="wp-data-js" src="/wp-includes/js/dist/data.min.js?ver=005f6e82abe15d14167c"></script>
+<script id="wp-data-js-after">
+( function() {
+	var userId = 0;
+	var storageKey = "WP_DATA_USER_" + userId;
+	wp.data
+		.use( wp.data.plugins.persistence, { storageKey: storageKey } );
+} )();
+//# sourceURL=wp-data-js-after
+</script>
+<script id="wp-html-entities-js" src="/wp-includes/js/dist/html-entities.min.js?ver=a976ff3a0f00bc2999a3"></script>
+<script id="wp-rich-text-js" src="/wp-includes/js/dist/rich-text.min.js?ver=5510dd3aa4c6acb55215"></script>
+<script id="wp-shortcode-js" src="/wp-includes/js/dist/shortcode.min.js?ver=f6273476300cc5fad4cd"></script>
+<script id="wp-warning-js" src="/wp-includes/js/dist/warning.min.js?ver=a0978839debc564a6608"></script>
+<script id="wp-blocks-js" src="/wp-includes/js/dist/blocks.min.js?ver=55dc3c9eb46b7387460a"></script>
+<script id="moment-js" src="/wp-includes/js/dist/vendor/moment.min.js?ver=2.31.0"></script>
+<script id="moment-js-after">
+moment.updateLocale( 'en_US', {"months":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthsShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"weekdays":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"weekdaysShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"week":{"dow":1},"longDateFormat":{"LT":"g:i a","LTS":null,"L":null,"LL":"F j, Y","LLL":"F j, Y g:i a","LLLL":null}} );
+//# sourceURL=moment-js-after
+</script>
+<script id="wp-date-js" src="/wp-includes/js/dist/date.min.js?ver=af0f72250d99230696c5"></script>
+<script id="wp-date-js-after">
+wp.date.setSettings( {"l10n":{"locale":"en_US","months":["January","February","March","April","May","June","July","August","September","October","November","December"],"monthsShort":["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],"weekdays":["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"weekdaysShort":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],"meridiem":{"am":"am","pm":"pm","AM":"AM","PM":"PM"},"relative":{"future":"%s from now","past":"%s ago","s":"a second","ss":"%d seconds","m":"a minute","mm":"%d minutes","h":"an hour","hh":"%d hours","d":"a day","dd":"%d days","M":"a month","MM":"%d months","y":"a year","yy":"%d years"},"startOfWeek":1},"formats":{"time":"g:i a","date":"F j, Y","datetime":"F j, Y g:i a","datetimeAbbreviated":"M j, Y g:i a"},"timezone":{"offset":0,"offsetFormatted":"0","string":"","abbr":""}} );
+//# sourceURL=wp-date-js-after
+</script>
+<script id="wp-primitives-js" src="/wp-includes/js/dist/primitives.min.js?ver=44cc5a35c7b9fe07a838"></script>
+<script id="wp-theme-js" src="/wp-includes/js/dist/theme.min.js?ver=6751c71c2384cbf4a16c"></script>
+<script id="wp-components-js" src="/wp-includes/js/dist/components.min.js?ver=a7540af5f396aac493e5"></script>
+<script id="wp-keyboard-shortcuts-js" src="/wp-includes/js/dist/keyboard-shortcuts.min.js?ver=2871b9b36c2a9aef74c4"></script>
+<script id="wp-preferences-persistence-js" src="/wp-includes/js/dist/preferences-persistence.min.js?ver=63049460a74cb385aa0a"></script>
+<script id="wp-preferences-js" src="/wp-includes/js/dist/preferences.min.js?ver=1920d4b75ba0702395ac"></script>
+<script id="wp-preferences-js-after">
+( function() {
+				var serverData = false;
+				var userId = "0";
+				var persistenceLayer = wp.preferencesPersistence.__unstableCreatePersistenceLayer( serverData, userId );
+				var preferencesStore = wp.preferences.store;
+				wp.data.dispatch( preferencesStore ).setPersistenceLayer( persistenceLayer );
+			} ) ();
+//# sourceURL=wp-preferences-js-after
+</script>
+<script id="wp-commands-js" src="/wp-includes/js/dist/commands.min.js?ver=bfadfc4e96de15d6f689"></script>
+<script id="wp-notices-js" src="/wp-includes/js/dist/notices.min.js?ver=c4f2f330a4bec78fda71"></script>
+<script id="wp-style-engine-js" src="/wp-includes/js/dist/style-engine.min.js?ver=6500509f32193fe14392"></script>
+<script id="wp-token-list-js" src="/wp-includes/js/dist/token-list.min.js?ver=e86ab419d8302d57822c"></script>
+<script id="wp-upload-media-js" src="/wp-includes/js/dist/upload-media.min.js?ver=f0c2fbb0e9aa6943e40c"></script>
+<script id="wp-block-editor-js" src="/wp-includes/js/dist/block-editor.min.js?ver=c6b6c0b1f8b4b5c4748c"></script>
+<script id="wp-core-data-js" src="/wp-includes/js/dist/core-data.min.js?ver=26d8066a55a711f6eed8"></script>
+<script data-wp-strategy="defer" defer id="givewp-entities-public-js" src="/wp-content/plugins/give/build/entitiesPublic.js?ver=b759f2adda1f29c50713"></script>
 <script id="wdc-main-js" src="/wp-content/themes/wakirike-modern/assets/js/main.js?ver=1.0.0"></script>
 <script id="wp-emoji-settings" type="application/json">
 {"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
@@ -202,3 +332,6 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 </script>
 </body>
 </html>
+
+
+<!-- Page supported by LiteSpeed Cache 7.9.5 on 2026-12-13 20:38:54 -->

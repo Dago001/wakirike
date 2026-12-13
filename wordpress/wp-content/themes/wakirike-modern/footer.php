@@ -86,6 +86,58 @@ $wdc_employment_url = get_theme_mod('wdc_employment_url', 'https://docs.google.c
   </div>
 </footer>
 
+<?php
+$popup_enabled = (bool) get_theme_mod('wdc_popup_enabled', true);
+if ($popup_enabled) :
+    $popup_ver   = (string) get_theme_mod('wdc_popup_version', 'wdc-update-2026-1');
+    $popup_badge = (string) get_theme_mod('wdc_popup_badge', 'New Update • Live Broadcast');
+    $popup_title = (string) get_theme_mod('wdc_popup_title', 'Wàkìrìkè Sè Radio & Latest Coalition Updates');
+    $popup_msg   = (string) get_theme_mod('wdc_popup_message', 'Tune in to Wàkìrìkè Sè Internet Radio live, explore our 92-photo community gallery, or read the latest news from Wakirike Development Coalition.');
+    $popup_cta   = (string) get_theme_mod('wdc_popup_cta_label', 'Listen Live & Watch Videos');
+    $popup_url   = (string) get_theme_mod('wdc_popup_cta_url', home_url('/media/'));
+    $popup_sec   = (string) get_theme_mod('wdc_popup_sec_label', 'Latest News');
+    $popup_surl  = (string) get_theme_mod('wdc_popup_sec_url', home_url('/news/'));
+    if (str_starts_with($popup_url, '/')) {
+        $popup_url = home_url($popup_url);
+    }
+    if (str_starts_with($popup_surl, '/')) {
+        $popup_surl = home_url($popup_surl);
+    }
+    ?>
+    <aside
+      class="wdc-popup"
+      data-wdc-popup
+      data-popup-version="<?php echo esc_attr($popup_ver); ?>"
+      aria-label="Wakirike Updates Notification"
+      aria-hidden="true"
+    >
+      <div class="wdc-popup-accent"></div>
+      <button class="wdc-popup-close" type="button" data-popup-close aria-label="Dismiss update notification">&times;</button>
+      <div class="wdc-popup-body">
+        <span class="wdc-popup-badge"><?php echo esc_html($popup_badge); ?></span>
+        <h3><?php echo esc_html($popup_title); ?></h3>
+        <p><?php echo esc_html($popup_msg); ?></p>
+        <div class="wdc-popup-actions">
+          <?php if ($popup_cta !== '') : ?>
+            <a class="btn btn-primary" href="<?php echo esc_url($popup_url); ?>"><?php echo esc_html($popup_cta); ?></a>
+          <?php endif; ?>
+          <?php if ($popup_sec !== '') : ?>
+            <a class="btn btn-outline" href="<?php echo esc_url($popup_surl); ?>"><?php echo esc_html($popup_sec); ?></a>
+          <?php endif; ?>
+        </div>
+      </div>
+    </aside>
+
+    <button class="wdc-popup-bell" type="button" data-popup-open aria-label="View latest Wakirike updates" title="Latest Wakirike Updates">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
+        <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+      </svg>
+      <span>Updates</span>
+      <span class="wdc-popup-dot" aria-hidden="true"></span>
+    </button>
+<?php endif; ?>
+
 <?php wp_footer(); ?>
 </body>
 </html>

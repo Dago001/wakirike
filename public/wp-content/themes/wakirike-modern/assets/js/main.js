@@ -83,4 +83,48 @@
       }
     });
   }
+
+  // Updates Popup Notification (remembers dismissal per update version ID)
+  const popup = document.querySelector('[data-wdc-popup]');
+  const popupClose = document.querySelector('[data-popup-close]');
+  const popupOpen = document.querySelector('[data-popup-open]');
+
+  if (popup) {
+    const version = popup.getAttribute('data-popup-version') || 'wdc-update-1';
+    const storageKey = 'wdc_popup_dismissed_' + version;
+
+    const showPopup = function () {
+      popup.classList.add('is-open');
+      popup.setAttribute('aria-hidden', 'false');
+      if (popupOpen) popupOpen.classList.add('is-hidden');
+    };
+
+    const hidePopup = function (remember) {
+      popup.classList.remove('is-open');
+      popup.setAttribute('aria-hidden', 'true');
+      if (popupOpen) popupOpen.classList.remove('is-hidden');
+      if (remember) {
+        try { localStorage.setItem(storageKey, '1'); } catch (e) {}
+      }
+    };
+
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(storageKey) === '1'; } catch (e) {}
+
+    if (!dismissed) {
+      window.setTimeout(showPopup, 2500);
+    }
+
+    if (popupClose) {
+      popupClose.addEventListener('click', function () { hidePopup(true); });
+    }
+    if (popupOpen) {
+      popupOpen.addEventListener('click', showPopup);
+    }
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && popup.classList.contains('is-open')) {
+        hidePopup(true);
+      }
+    });
+  }
 })();

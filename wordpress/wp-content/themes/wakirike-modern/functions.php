@@ -106,6 +106,45 @@ function wdc_customize_register(WP_Customize_Manager $wp_customize): void {
             'type'    => 'text',
         ]);
     }
+
+    // Popup Notification & Updates Section
+    $wp_customize->add_section('wdc_popup_section', [
+        'title'    => __('Wakirike Popup & Updates', 'wakirike-modern'),
+        'priority' => 35,
+    ]);
+
+    $wp_customize->add_setting('wdc_popup_enabled', [
+        'default'           => true,
+        'sanitize_callback' => static fn($val): bool => (bool) $val,
+    ]);
+    $wp_customize->add_control('wdc_popup_enabled', [
+        'label'   => __('Enable Updates Popup Notification', 'wakirike-modern'),
+        'section' => 'wdc_popup_section',
+        'type'    => 'checkbox',
+    ]);
+
+    $popup_fields = [
+        'wdc_popup_version'   => ['Update Version ID (change to re-show popup)', 'wdc-update-2026-1', 'text'],
+        'wdc_popup_badge'     => ['Badge / Eyebrow', 'New Update • Live Broadcast', 'text'],
+        'wdc_popup_title'     => ['Popup Heading', 'Wàkìrìkè Sè Radio & Latest Coalition Updates', 'text'],
+        'wdc_popup_message'   => ['Popup Message', 'Tune in to Wàkìrìkè Sè Internet Radio live, explore our 92-photo community gallery, or read the latest news from Wakirike Development Coalition.', 'textarea'],
+        'wdc_popup_cta_label' => ['Primary Button Label', 'Listen Live & Watch Videos', 'text'],
+        'wdc_popup_cta_url'   => ['Primary Button URL', '/media/', 'text'],
+        'wdc_popup_sec_label' => ['Secondary Button Label', 'Latest News', 'text'],
+        'wdc_popup_sec_url'   => ['Secondary Button URL', '/news/', 'text'],
+    ];
+
+    foreach ($popup_fields as $key => [$label, $default, $type]) {
+        $wp_customize->add_setting($key, [
+            'default'           => $default,
+            'sanitize_callback' => $type === 'textarea' ? 'sanitize_textarea_field' : 'sanitize_text_field',
+        ]);
+        $wp_customize->add_control($key, [
+            'label'   => __($label, 'wakirike-modern'),
+            'section' => 'wdc_popup_section',
+            'type'    => $type,
+        ]);
+    }
 }
 add_action('customize_register', 'wdc_customize_register');
 

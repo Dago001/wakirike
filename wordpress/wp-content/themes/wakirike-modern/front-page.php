@@ -127,7 +127,7 @@ foreach ($all_gallery as $item) {
           <div class="card-body">
             <h3><?php echo esc_html($program['title']); ?></h3>
             <p><?php echo esc_html($program['summary']); ?></p>
-            <a class="card-link" href="<?php echo esc_url(home_url('/programs/')); ?>">Program Details &rarr;</a>
+            <a class="card-link" href="<?php echo esc_url(add_query_arg('program', $program['title'], home_url('/donate/'))); ?>">Support This Program &rarr;</a>
           </div>
         </article>
       <?php endforeach; ?>

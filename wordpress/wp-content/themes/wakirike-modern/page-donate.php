@@ -22,6 +22,20 @@ $presets        = ['₦1,000', '₦5,000', '₦10,000', '₦20,000', '₦50,000'
 
 <section class="section">
   <div class="container">
+    <div id="wdc-selected-program" class="notice-success" style="display:none; margin-bottom:1.5rem;" role="status"></div>
+    <script>
+      (function () {
+        var params = new URLSearchParams(window.location.search);
+        var prog = params.get('program');
+        if (prog) {
+          var el = document.getElementById('wdc-selected-program');
+          if (el) {
+            el.textContent = 'Selected Program to Support: ' + prog;
+            el.style.display = 'block';
+          }
+        }
+      })();
+    </script>
     <div class="card-grid-2" style="margin-bottom:2.5rem; align-items:start;">
       <div class="wdc-form">
         <span class="eyebrow">Why Give</span>

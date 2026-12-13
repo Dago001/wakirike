@@ -347,11 +347,12 @@ function wdc_get_gallery_items(): array {
 
     return [
         ['src' => wdc_asset('images/program-summit.jpg'),        'cat' => 'summit',      'caption' => 'Wakirike Development Summit — Plenary Session'],
-        ['src' => wdc_asset('images/gallery/summit-1.jpg'),      'cat' => 'summit',      'caption' => 'Community Leaders & Stakeholders at the Summit'],
+        ['src' => wdc_asset('images/about-secretariat.jpg'),     'cat' => 'leadership',  'caption' => 'Wakirike Coalition Secretariat Handover'],
         ['src' => wdc_asset('images/program-skills.jpg'),        'cat' => 'skills',      'caption' => 'Youth Skills Acquisition Training Cohort'],
         ['src' => wdc_asset('images/program-maternity.jpg'),     'cat' => 'maternity',   'caption' => 'Maternal & Child Health Facility Support'],
         ['src' => wdc_asset('images/program-scholarship.jpg'),   'cat' => 'education',   'caption' => 'OBLWETFL Scholarship Beneficiaries'],
         ['src' => wdc_asset('images/hero-unity-concert.jpg'),    'cat' => 'concert',     'caption' => 'Wakirike Unity Concert — Port Harcourt'],
+        ['src' => wdc_asset('images/program-concert.jpg'),       'cat' => 'concert',     'caption' => 'Unity Concert Team Visit to Sharks Stadium'],
         ['src' => wdc_asset('images/gallery-leadership-1.jpg'),  'cat' => 'leadership',  'caption' => 'Academic & Leadership Engagement'],
         ['src' => wdc_asset('images/program-safety.jpg'),        'cat' => 'community',   'caption' => 'Community Safety & Public Awareness Campaign'],
     ];
@@ -430,4 +431,133 @@ function wdc_fallback_menu(): void {
         echo '<li><a href="' . esc_url($url) . '">' . esc_html($label) . '</a></li>';
     }
     echo '</ul>';
+}
+
+/**
+ * Safe 1-Click Setup helper: creates any missing Wakirike pages, configures
+ * Homepage/News/Permalinks, and assigns the clean Wakirike Primary Menu
+ * without deleting existing posts or pages.
+ */
+function wdc_run_one_click_setup(): array {
+    $upsert = static function (string $slug, string $title, string $content = '', string $excerpt = ''): int {
+        $existing = get_page_by_path($slug, OBJECT, 'page');
+        if ($existing) {
+            if ($existing->post_status !== 'publish') {
+                wp_update_post(['ID' => $existing->ID, 'post_status' => 'publish']);
+            }
+            return (int) $existing->ID;
+        }
+        return (int) wp_insert_post([
+            'post_title'   => $title,
+            'post_name'    => $slug,
+            'post_content' => $content,
+            'post_excerpt' => $excerpt,
+            'post_status'  => 'publish',
+            'post_type'    => 'page',
+        ]);
+    };
+
+    $about_html = '<h2>Our Origin &amp; Mission</h2>'
+        . '<p><strong>Wakirike Development Coalition (WDC)</strong> was established in Maryland, USA on 29th May 2010 as a worldwide, apolitical and non-partisan development organisation with a clear mission: <em>&ldquo;to lift our people out of poverty on the road to prosperity one family at a time.&rdquo;</em></p>'
+        . '<h2>Communities We Serve</h2>'
+        . '<p>Rooted in the heritage and resilience of the Wakirike nation (<em>...ama ibi gose</em>), the coalition connects diaspora chapters and home-based teams across <strong>Okrika</strong>, <strong>Ogu/Bolo</strong>, and <strong>Port Harcourt</strong> Local Government Areas of Rivers State, Nigeria.</p>'
+        . '<h2>Our Core Pillars</h2>'
+        . '<ul><li><strong>Youth Skills Acquisition:</strong> Equipping young people with vocational and enterprise skills.</li>'
+        . '<li><strong>OBLWETFL Scholarships:</strong> Supporting academic excellence.</li>'
+        . '<li><strong>Maternal &amp; Child Health:</strong> Strengthening community maternity care.</li>'
+        . '<li><strong>Culture, Peace &amp; Unity:</strong> Wakirike Unity Concert &amp; Development Summits.</li></ul>';
+
+    $home_id      = $upsert('home', 'Home');
+    $about_id     = $upsert('about', 'About Us', $about_html, 'Established in May 2010 to lift Wakirike communities out of poverty, one family at a time.');
+    $programs_id  = $upsert('programs', 'Programs');
+    $media_id     = $upsert('media', 'Media');
+    $gallery_id   = $upsert('gallery', 'Gallery');
+    $advertise_id = $upsert('advertise', 'Advertise');
+    $tickets_id   = $upsert('tickets', 'Tickets');
+    $reports_id   = $upsert('reports', 'Reports');
+    $news_id      = $upsert('news', 'News');
+    $donate_id    = $upsert('donate', 'Donate');
+    $contact_id   = $upsert('contact', 'Contact');
+
+    update_option('show_on_front', 'page');
+    update_option('page_on_front', $home_id);
+    update_option('page_for_posts', $news_id);
+
+    $menu_name = 'Wakirike Primary Menu';
+    $menu_obj  = wp_get_nav_menu_object($menu_name);
+    if ($menu_obj) {
+        wp_delete_nav_menu($menu_obj->term_id);
+    }
+    $menu_id = (int) wp_create_nav_menu($menu_name);
+
+    $nav_items = [
+        ['Home',      $home_id],
+        ['About',     $about_id],
+        ['Programs',  $programs_id],
+        ['Media',     $media_id],
+        ['Gallery',   $gallery_id],
+        ['Advertise', $advertise_id],
+        ['Tickets',   $tickets_id],
+        ['Reports',   $reports_id],
+        ['News',      $news_id],
+        ['Contact',   $contact_id],
+    ];
+    foreach ($nav_items as [$label, $pid]) {
+        wp_update_nav_menu_item($menu_id, 0, [
+            'menu-item-title'     => $label,
+            'menu-item-object-id' => $pid,
+            'menu-item-object'    => 'page',
+            'menu-item-type'      => 'post_type',
+            'menu-item-status'    => 'publish',
+        ]);
+    }
+    $locations = get_theme_mod('nav_menu_locations', []);
+    if (!is_array($locations)) {
+        $locations = [];
+    }
+    $locations['primary'] = $menu_id;
+    set_theme_mod('nav_menu_locations', $locations);
+    flush_rewrite_rules();
+
+    return [
+        'home' => $home_id,
+        'news' => $news_id,
+        'menu' => $menu_id,
+    ];
+}
+
+/**
+ * Admin page: Appearance -> Wakirike Setup (1-click setup for live site).
+ */
+function wdc_register_setup_page(): void {
+    add_theme_page(
+        __('Wakirike 1-Click Setup', 'wakirike-modern'),
+        __('Wakirike Setup', 'wakirike-modern'),
+        'manage_options',
+        'wdc-setup',
+        'wdc_render_setup_page'
+    );
+}
+add_action('admin_menu', 'wdc_register_setup_page');
+
+function wdc_render_setup_page(): void {
+    if (!current_user_can('manage_options')) {
+        return;
+    }
+    $done = false;
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_setup_nonce'])) {
+        if (wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wdc_setup_nonce'])), 'wdc_run_setup')) {
+            wdc_run_one_click_setup();
+            $done = true;
+        }
+    }
+    echo '<div class="wrap"><h1>Wakirike Modern — 1-Click Live Site Setup</h1>';
+    if ($done) {
+        echo '<div class="notice notice-success"><p><strong>Setup Complete!</strong> All Wakirike pages (Home, About, Programs, Media, Gallery, Advertise, Tickets, Reports, News, Donate, Contact), Homepage/News settings, and the clean Primary Navigation Menu are now active. <a href="' . esc_url(home_url('/')) . '" target="_blank">View Live Site &rarr;</a></p></div>';
+    }
+    echo '<p>Click the button below to automatically create any missing Wakirike pages, set <strong>Home</strong> as your Homepage and <strong>News</strong> as your Posts page, and activate the clean single-row <strong>Wakirike Primary Menu</strong>. None of your existing posts or pages will be deleted.</p>';
+    echo '<form method="post">';
+    wp_nonce_field('wdc_run_setup', 'wdc_setup_nonce');
+    submit_button('Run 1-Click Wakirike Setup Now', 'primary');
+    echo '</form></div>';
 }

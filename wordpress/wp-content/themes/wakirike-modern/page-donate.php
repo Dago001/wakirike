@@ -72,8 +72,8 @@ $presets        = ['₦1,000', '₦5,000', '₦10,000', '₦20,000', '₦50,000'
           <div class="report-info">
             <h3>Direct Bank Transfer (Nigeria)</h3>
             <div class="report-meta" style="margin-bottom:0; line-height:1.8;">
-              <strong>Bank:</strong> Skye Bank PLC<br>
-              <strong>Account Name:</strong> Wakirike Education Trust Fund<br>
+              <strong>Account Name:</strong> WAKIRIKE EDUCATION TRUST FUND<br>
+              <strong>Bank:</strong> Polaris Bank Ltd<br>
               <strong>Account Number:</strong> <code>1150026774</code>
             </div>
           </div>

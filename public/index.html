@@ -121,9 +121,18 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
 </header>
 <main id="main-content">
 
-<section class="hero">
-  <div class="container hero-grid">
-    <div>
+<section class="hero hero-cinematic" data-hero-slider>
+  <div class="hero-bg-slides" aria-hidden="true">
+    <div class="hero-bg-slide is-active" data-hero-slide="0" data-slide-title="Wakirike Unity Concert of 1,000 Voices" style="background-image:url('/wp-content/themes/wakirike-modern/assets/images/hero-unity-concert.jpg');"></div>
+    <div class="hero-bg-slide" data-hero-slide="1" data-slide-title="Youth Skills Acquisition Project" style="background-image:url('/wp-content/themes/wakirike-modern/assets/images/program-skills.jpg');"></div>
+    <div class="hero-bg-slide" data-hero-slide="2" data-slide-title="Wakirike Development Summit" style="background-image:url('/wp-content/themes/wakirike-modern/assets/images/program-summit.jpg');"></div>
+    <div class="hero-bg-slide" data-hero-slide="3" data-slide-title="Maternal &amp; Child Health Support" style="background-image:url('/wp-content/themes/wakirike-modern/assets/images/program-maternity.jpg');"></div>
+    <div class="hero-bg-slide" data-hero-slide="4" data-slide-title="OBLWETFL Scholarship Program" style="background-image:url('/wp-content/themes/wakirike-modern/assets/images/program-scholarship.jpg');"></div>
+    <div class="hero-bg-overlay"></div>
+  </div>
+
+  <div class="container hero-cinematic-inner">
+    <div class="hero-cinematic-copy">
       <span class="hero-motto">
         <span class="hero-motto-org">Wakirike Development Coalition</span>
         <span class="hero-motto-sep" aria-hidden="true">&bull;</span>
@@ -139,11 +148,14 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
       </div>
     </div>
 
-    <div class="hero-media-card">
-      <img src="/wp-content/themes/wakirike-modern/assets/images/hero-unity-concert.jpg" alt="Wakirike Unity Concert in Port Harcourt">
-      <div class="hero-media-caption">
-        <strong>Wakirike Unity Concert &amp; Youth Skills Initiative</strong>
-        <span>Uniting communities across Rivers State and the diaspora in peace, culture, and shared prosperity.</span>
+    <div class="hero-slider-bar">
+      <span class="hero-slide-caption" data-hero-caption>Now showing: Wakirike Unity Concert of 1,000 Voices</span>
+      <div class="hero-slider-dots" role="tablist" aria-label="Hero showcase slides">
+        <button type="button" class="hero-dot is-active" data-hero-dot="0" aria-label="Show slide 1: Wakirike Unity Concert of 1,000 Voices"></button>
+        <button type="button" class="hero-dot" data-hero-dot="1" aria-label="Show slide 2: Youth Skills Acquisition Project"></button>
+        <button type="button" class="hero-dot" data-hero-dot="2" aria-label="Show slide 3: Wakirike Development Summit"></button>
+        <button type="button" class="hero-dot" data-hero-dot="3" aria-label="Show slide 4: Maternal &amp; Child Health Support"></button>
+        <button type="button" class="hero-dot" data-hero-dot="4" aria-label="Show slide 5: OBLWETFL Scholarship Program"></button>
       </div>
     </div>
   </div>

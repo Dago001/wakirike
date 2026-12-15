@@ -33,9 +33,30 @@ foreach ($all_gallery as $item) {
 }
 ?>
 
-<section class="hero">
-  <div class="container hero-grid">
-    <div>
+<?php
+$hero_slides = [
+    ['img' => wdc_asset('images/hero-unity-concert.jpg'),  'title' => 'Wakirike Unity Concert of 1,000 Voices'],
+    ['img' => wdc_asset('images/program-skills.jpg'),      'title' => 'Youth Skills Acquisition Project'],
+    ['img' => wdc_asset('images/program-summit.jpg'),      'title' => 'Wakirike Development Summit'],
+    ['img' => wdc_asset('images/program-maternity.jpg'),   'title' => 'Maternal & Child Health Support'],
+    ['img' => wdc_asset('images/program-scholarship.jpg'), 'title' => 'OBLWETFL Scholarship Program'],
+];
+?>
+<section class="hero hero-cinematic" data-hero-slider>
+  <div class="hero-bg-slides" aria-hidden="true">
+    <?php foreach ($hero_slides as $idx => $slide) : ?>
+      <div
+        class="hero-bg-slide<?php echo $idx === 0 ? ' is-active' : ''; ?>"
+        data-hero-slide="<?php echo esc_attr((string) $idx); ?>"
+        data-slide-title="<?php echo esc_attr($slide['title']); ?>"
+        style="background-image:url('<?php echo esc_url($slide['img']); ?>');"
+      ></div>
+    <?php endforeach; ?>
+    <div class="hero-bg-overlay"></div>
+  </div>
+
+  <div class="container hero-cinematic-inner">
+    <div class="hero-cinematic-copy">
       <span class="hero-motto">
         <span class="hero-motto-org">Wakirike Development Coalition</span>
         <span class="hero-motto-sep" aria-hidden="true">&bull;</span>
@@ -51,11 +72,17 @@ foreach ($all_gallery as $item) {
       </div>
     </div>
 
-    <div class="hero-media-card">
-      <img src="<?php echo wdc_asset('images/hero-unity-concert.jpg'); ?>" alt="Wakirike Unity Concert in Port Harcourt">
-      <div class="hero-media-caption">
-        <strong>Wakirike Unity Concert &amp; Youth Skills Initiative</strong>
-        <span>Uniting communities across Rivers State and the diaspora in peace, culture, and shared prosperity.</span>
+    <div class="hero-slider-bar">
+      <span class="hero-slide-caption" data-hero-caption>Now showing: <?php echo esc_html($hero_slides[0]['title']); ?></span>
+      <div class="hero-slider-dots" role="tablist" aria-label="Hero showcase slides">
+        <?php foreach ($hero_slides as $idx => $slide) : ?>
+          <button
+            type="button"
+            class="hero-dot<?php echo $idx === 0 ? ' is-active' : ''; ?>"
+            data-hero-dot="<?php echo esc_attr((string) $idx); ?>"
+            aria-label="Show slide <?php echo esc_attr((string) ($idx + 1)); ?>: <?php echo esc_attr($slide['title']); ?>"
+          ></button>
+        <?php endforeach; ?>
       </div>
     </div>
   </div>

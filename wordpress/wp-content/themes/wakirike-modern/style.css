@@ -483,6 +483,103 @@ h1, h2, h3, h4, h5 {
   pointer-events: none;
 }
 
+/* Option 2: Full-Hero Cinematic Sliding Background */
+.hero-cinematic {
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  padding: 5rem 0 6rem;
+}
+
+.hero-bg-slides {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-bg-slide {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transform: scale(1.05);
+  transition: opacity 1.15s ease, transform 5.5s ease;
+  will-change: opacity, transform;
+}
+
+.hero-bg-slide.is-active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.hero-bg-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, rgba(23, 17, 61, 0.88) 0%, rgba(36, 28, 89, 0.68) 54%, rgba(23, 17, 61, 0.46) 100%);
+}
+
+.hero-cinematic-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-cinematic-copy {
+  max-width: 720px;
+}
+
+.hero-slider-bar {
+  margin-top: 2.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.hero-slide-caption {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(16, 11, 44, 0.64);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ebe8fa;
+  font-size: 0.84rem;
+  font-weight: 600;
+  backdrop-filter: blur(6px);
+}
+
+.hero-slider-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hero-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.42);
+  cursor: pointer;
+  transition: width 0.25s ease, background-color 0.25s ease;
+}
+
+.hero-dot.is-active {
+  width: 26px;
+  background: #8bf5b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-bg-slide {
+    transform: none;
+    transition: opacity 0.4s ease;
+  }
+}
+
 .hero-grid {
   position: relative;
   z-index: 1;

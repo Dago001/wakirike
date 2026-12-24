@@ -47,6 +47,7 @@ $wdc_employment_url = get_theme_mod('wdc_employment_url', 'https://docs.google.c
           <li><a href="<?php echo esc_url(home_url('/media/')); ?>">Media, Radio &amp; Videos</a></li>
           <li><a href="<?php echo esc_url(home_url('/gallery/')); ?>">Photo Gallery</a></li>
           <li><a href="<?php echo esc_url(home_url('/news/')); ?>">News &amp; Events</a></li>
+          <li><a href="https://language.wakirike.org" target="_blank" rel="noopener noreferrer">Language App &rarr;</a></li>
         </ul>
       </div>
 

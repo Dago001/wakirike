@@ -70,6 +70,30 @@ function wdc_gallery_categories(): array {
 }
 
 /**
+ * Active About Us Leadership / Team Bios.
+ *
+ * @return array<int, array<string, string>>
+ */
+function wdc_get_about_bios(): array {
+    $saved = get_option('wdc_about_bios', []);
+    if (!is_array($saved)) {
+        return [];
+    }
+    $clean = [];
+    foreach ($saved as $row) {
+        if (!empty($row['name']) || !empty($row['photo'])) {
+            $clean[] = [
+                'name'  => sanitize_text_field((string) ($row['name'] ?? '')),
+                'role'  => sanitize_text_field((string) ($row['role'] ?? '')),
+                'photo' => esc_url_raw((string) ($row['photo'] ?? '')),
+                'bio'   => sanitize_textarea_field((string) ($row['bio'] ?? '')),
+            ];
+        }
+    }
+    return $clean;
+}
+
+/**
  * Active Popup Advertisement configuration.
  *
  * @return array<string, mixed>
@@ -237,9 +261,35 @@ function wdc_render_photos_page(): void {
         }
     }
 
+    // 6. Handle About Us Bios & Photos Save
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_bios_nonce'])) {
+        if (wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wdc_bios_nonce'])), 'wdc_save_bios')) {
+            $b_names  = isset($_POST['bio_name']) && is_array($_POST['bio_name']) ? wp_unslash($_POST['bio_name']) : [];
+            $b_roles  = isset($_POST['bio_role']) && is_array($_POST['bio_role']) ? wp_unslash($_POST['bio_role']) : [];
+            $b_photos = isset($_POST['bio_photo']) && is_array($_POST['bio_photo']) ? wp_unslash($_POST['bio_photo']) : [];
+            $b_texts  = isset($_POST['bio_text']) && is_array($_POST['bio_text']) ? wp_unslash($_POST['bio_text']) : [];
+            $clean    = [];
+            foreach ($b_names as $i => $n) {
+                $name  = sanitize_text_field((string) $n);
+                $photo = esc_url_raw(trim((string) ($b_photos[$i] ?? '')));
+                if ($name !== '' || $photo !== '') {
+                    $clean[] = [
+                        'name'  => $name,
+                        'role'  => sanitize_text_field((string) ($b_roles[$i] ?? '')),
+                        'photo' => $photo,
+                        'bio'   => sanitize_textarea_field((string) ($b_texts[$i] ?? '')),
+                    ];
+                }
+            }
+            update_option('wdc_about_bios', $clean);
+            $notice = 'About Us Leadership & Bios saved! (Purge LiteSpeed Cache to view on /about/.)';
+        }
+    }
+
     $hero_slides   = wdc_get_hero_slides();
     $programs      = wdc_get_programs();
     $ad_cfg        = wdc_get_ad_popup_config();
+    $about_bios    = wdc_get_about_bios();
     $custom_photos = get_option('wdc_custom_gallery_items', []);
     if (!is_array($custom_photos)) {
         $custom_photos = [];
@@ -439,6 +489,38 @@ function wdc_render_photos_page(): void {
           </p>
         </form>
       </div>
+
+      <!-- SECTION 5: ABOUT US LEADERSHIP & BIOS -->
+      <div class="wdc-admin-card">
+        <h2>5. About Us — Leadership, Team Photos &amp; Bios</h2>
+        <p class="description">Add Board of Trustees, Executives, or Community Leaders with portraits and biographies. They automatically display in a clean responsive grid on your <strong>About Us</strong> page.</p>
+        <form method="post">
+          <?php wp_nonce_field('wdc_save_bios', 'wdc_bios_nonce'); ?>
+          <div id="wdc-bio-rows">
+            <?php foreach ($about_bios as $person) : ?>
+              <div class="wdc-admin-row" data-slide-row>
+                <img class="wdc-admin-thumb" style="height:115px; object-position:top;" src="<?php echo esc_url($person['photo']); ?>" alt="" data-preview>
+                <div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px;">
+                    <input type="text" name="bio_name[]" value="<?php echo esc_attr($person['name']); ?>" placeholder="Full Name (e.g. Dr. Abiye Hector-Goma)">
+                    <input type="text" name="bio_role[]" value="<?php echo esc_attr($person['role']); ?>" placeholder="Title / Role (e.g. Board of Trustees)">
+                  </div>
+                  <input type="url" name="bio_photo[]" value="<?php echo esc_url($person['photo']); ?>" style="width:100%; margin-bottom:6px;" placeholder="Portrait Photo URL" data-url-input>
+                  <textarea name="bio_text[]" rows="3" style="width:100%;" placeholder="Short biography..."><?php echo esc_textarea($person['bio']); ?></textarea>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px;">
+                  <button type="button" class="button wdc-pick-media">Choose Photo</button>
+                  <button type="button" class="button button-link-delete wdc-remove-row">Remove</button>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+          <p style="margin-top:14px;">
+            <button type="button" class="button" id="wdc-add-bio">+ Add Person / Bio</button>
+            <button type="submit" class="button button-primary" style="margin-left:8px;">Save About Us Bios</button>
+          </p>
+        </form>
+      </div>
     </div>
 
     <script>
@@ -484,6 +566,27 @@ function wdc_render_photos_page(): void {
         '</div>';
         var $el = $(html);
         $('#wdc-hero-rows').append($el);
+        bindPickers($el);
+      });
+
+      $('#wdc-add-bio').on('click', function () {
+        var html = '<div class="wdc-admin-row" data-slide-row>' +
+          '<img class="wdc-admin-thumb" style="height:115px; object-position:top;" src="" alt="" data-preview>' +
+          '<div>' +
+            '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px;">' +
+              '<input type="text" name="bio_name[]" value="" placeholder="Full Name">' +
+              '<input type="text" name="bio_role[]" value="" placeholder="Title / Role">' +
+            '</div>' +
+            '<input type="url" name="bio_photo[]" value="" style="width:100%; margin-bottom:6px;" placeholder="Click Choose Photo ->" data-url-input>' +
+            '<textarea name="bio_text[]" rows="3" style="width:100%;" placeholder="Write biography here..."></textarea>' +
+          '</div>' +
+          '<div style="display:flex; flex-direction:column; gap:6px;">' +
+            '<button type="button" class="button wdc-pick-media">Choose Photo</button>' +
+            '<button type="button" class="button button-link-delete wdc-remove-row">Remove</button>' +
+          '</div>' +
+        '</div>';
+        var $el = $(html);
+        $('#wdc-bio-rows').append($el);
         bindPickers($el);
       });
     })(jQuery);

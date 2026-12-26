@@ -142,6 +142,7 @@ function wdc_enqueue_photos_admin_assets(string $hook): void {
         return;
     }
     wp_enqueue_media();
+    wp_enqueue_script('jquery-ui-sortable');
 }
 add_action('admin_enqueue_scripts', 'wdc_enqueue_photos_admin_assets');
 
@@ -310,7 +311,10 @@ function wdc_render_photos_page(): void {
 
       <style>
         .wdc-admin-card { background:#fff; border:1px solid #dcdcde; border-radius:8px; padding:20px; margin:20px 0; max-width:1100px; }
-        .wdc-admin-row { display:grid; grid-template-columns:140px 1fr auto; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid #f0f0f1; }
+        .wdc-admin-row { display:grid; grid-template-columns:140px 1fr auto; gap:16px; align-items:center; padding:12px 0; border-bottom:1px solid #f0f0f1; background:#fff; }
+        .wdc-admin-row.ui-sortable-helper { box-shadow:0 8px 24px rgba(0,0,0,0.12); border:1px solid #2271b1; padding:12px; border-radius:6px; }
+        .wdc-drag-handle { cursor:grab; color:#646970; font-size:12px; font-weight:600; text-align:center; padding:3px 6px; border:1px dashed #c3c4c7; border-radius:4px; background:#f6f7f7; user-select:none; }
+        .wdc-move-group { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
         .wdc-admin-thumb { width:140px; height:92px; object-fit:cover; border-radius:6px; border:1px solid #ddd; background:#f6f7f7; }
         .wdc-admin-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(190px, 1fr)); gap:14px; margin-top:16px; }
         .wdc-gal-tile { border:1px solid #dcdcde; border-radius:8px; overflow:hidden; background:#fff; }
@@ -497,7 +501,7 @@ function wdc_render_photos_page(): void {
       <!-- SECTION 5: ABOUT US LEADERSHIP & BIOS -->
       <div class="wdc-admin-card">
         <h2>5. About Us — Leadership, Team Photos &amp; Bios</h2>
-        <p class="description">Add Board of Trustees, Executives, or Community Leaders with portraits and biographies. They automatically display in a clean responsive grid on your <strong>About Us</strong> page.</p>
+        <p class="description">Add Board of Trustees, Executives, or Community Leaders with portraits and biographies. Use <strong>↑ / ↓</strong> buttons or drag the <strong>☰ Drag</strong> handle to reorder who appears first, then click <strong>Save About Us Bios</strong>.</p>
         <form method="post">
           <?php wp_nonce_field('wdc_save_bios', 'wdc_bios_nonce'); ?>
           <div id="wdc-bio-rows">
@@ -512,7 +516,12 @@ function wdc_render_photos_page(): void {
                   <input type="url" name="bio_photo[]" value="<?php echo esc_url($person['photo']); ?>" style="width:100%; margin-bottom:6px;" placeholder="Portrait Photo URL" data-url-input>
                   <textarea name="bio_text[]" rows="3" style="width:100%;" placeholder="Short biography..."><?php echo esc_textarea($person['bio']); ?></textarea>
                 </div>
-                <div style="display:flex; flex-direction:column; gap:6px;">
+                <div style="display:flex; flex-direction:column; gap:6px; min-width:110px;">
+                  <span class="wdc-drag-handle" title="Drag to reorder">&#9776; Drag</span>
+                  <div class="wdc-move-group">
+                    <button type="button" class="button wdc-move-up" title="Move Up">&uarr;</button>
+                    <button type="button" class="button wdc-move-down" title="Move Down">&darr;</button>
+                  </div>
                   <button type="button" class="button wdc-pick-media">Choose Photo</button>
                   <button type="button" class="button button-link-delete wdc-remove-row">Remove</button>
                 </div>
@@ -551,9 +560,30 @@ function wdc_render_photos_page(): void {
         $(scope).find('.wdc-remove-row').off('click').on('click', function () {
           $(this).closest('[data-slide-row]').remove();
         });
+
+        $(scope).find('.wdc-move-up').off('click').on('click', function () {
+          var $row = $(this).closest('[data-slide-row]');
+          var $prev = $row.prev('[data-slide-row]');
+          if ($prev.length) { $row.insertBefore($prev); }
+        });
+
+        $(scope).find('.wdc-move-down').off('click').on('click', function () {
+          var $row = $(this).closest('[data-slide-row]');
+          var $next = $row.next('[data-slide-row]');
+          if ($next.length) { $row.insertAfter($next); }
+        });
       }
 
       bindPickers(document);
+
+      if ($.fn.sortable) {
+        $('#wdc-bio-rows, #wdc-hero-rows').sortable({
+          items: '[data-slide-row]',
+          handle: '.wdc-drag-handle',
+          axis: 'y',
+          cursor: 'grabbing'
+        });
+      }
 
       $('#wdc-add-hero-slide').on('click', function () {
         var html = '<div class="wdc-admin-row" data-slide-row>' +
@@ -563,7 +593,12 @@ function wdc_render_photos_page(): void {
             '<input type="text" name="hero_title[]" value="" class="regular-text" style="width:100%; margin-bottom:8px;" placeholder="Enter slide caption">' +
             '<input type="url" name="hero_img[]" value="" class="regular-text" style="width:100%;" placeholder="Click Choose Photo ->" data-url-input>' +
           '</div>' +
-          '<div style="display:flex; flex-direction:column; gap:6px;">' +
+          '<div style="display:flex; flex-direction:column; gap:6px; min-width:110px;">' +
+            '<span class="wdc-drag-handle" title="Drag to reorder">&#9776; Drag</span>' +
+            '<div class="wdc-move-group">' +
+              '<button type="button" class="button wdc-move-up" title="Move Up">&uarr;</button>' +
+              '<button type="button" class="button wdc-move-down" title="Move Down">&darr;</button>' +
+            '</div>' +
             '<button type="button" class="button wdc-pick-media">Choose Photo</button>' +
             '<button type="button" class="button button-link-delete wdc-remove-row">Remove</button>' +
           '</div>' +
@@ -584,7 +619,12 @@ function wdc_render_photos_page(): void {
             '<input type="url" name="bio_photo[]" value="" style="width:100%; margin-bottom:6px;" placeholder="Click Choose Photo ->" data-url-input>' +
             '<textarea name="bio_text[]" rows="3" style="width:100%;" placeholder="Write biography here..."></textarea>' +
           '</div>' +
-          '<div style="display:flex; flex-direction:column; gap:6px;">' +
+          '<div style="display:flex; flex-direction:column; gap:6px; min-width:110px;">' +
+            '<span class="wdc-drag-handle" title="Drag to reorder">&#9776; Drag</span>' +
+            '<div class="wdc-move-group">' +
+              '<button type="button" class="button wdc-move-up" title="Move Up">&uarr;</button>' +
+              '<button type="button" class="button wdc-move-down" title="Move Down">&darr;</button>' +
+            '</div>' +
             '<button type="button" class="button wdc-pick-media">Choose Photo</button>' +
             '<button type="button" class="button button-link-delete wdc-remove-row">Remove</button>' +
           '</div>' +

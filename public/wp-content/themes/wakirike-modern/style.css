@@ -981,6 +981,7 @@ h1, h2, h3, h4, h5 {
 }
 
 .gallery-item.is-hidden,
+.gallery-item.is-paged-hidden,
 .card.is-hidden {
   display: none;
 }

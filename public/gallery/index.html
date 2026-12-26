@@ -48,7 +48,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <link rel='stylesheet' id='give-styles-css' href='/wp-content/plugins/give/build/assets/dist/css/give.css?ver=4.21.0.1' media='all' />
 <link rel='stylesheet' id='givewp-design-system-foundation-css' href='/wp-content/plugins/give/build/assets/dist/css/design-system/foundation.css?ver=1.2.0' media='all' />
 <link rel='stylesheet' id='wdc-google-fonts-css' href='https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&#038;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&#038;display=swap' media='all' />
-<link rel='stylesheet' id='wdc-style-css' href='/wp-content/themes/wakirike-modern/style.css?ver=1798278414' media='all' />
+<link rel='stylesheet' id='wdc-style-css' href='/wp-content/themes/wakirike-modern/style.css?ver=1798289087' media='all' />
 <script id="jquery-core-js" src="/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
 <script id="jquery-migrate-js" src="/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0"></script>
 <script id="wp-hooks-js" src="/wp-includes/js/dist/hooks.min.js?ver=f0f188028580e8dc1255"></script>
@@ -58,7 +58,7 @@ wp.i18n.setLocaleData( { 'text direction\u0004ltr': [ 'ltr' ] } );
 //# sourceURL=wp-i18n-js-after
 </script>
 <script id="give-js-extra">
-var give_global_vars = {"ajaxurl":"/wp-admin/admin-ajax.php","checkout_nonce":"b48b896fc6","currency":"USD","currency_sign":"$","currency_pos":"before","thousands_separator":",","decimal_separator":".","no_gateway":"Please select a payment method.","bad_minimum":"The minimum custom donation amount for this form is","bad_maximum":"The maximum custom donation amount for this form is","general_loading":"Loading...","purchase_loading":"Please Wait...","textForOverlayScreen":"\u003Ch3\u003EProcessing...\u003C/h3\u003E\u003Cp\u003EThis will only take a second!\u003C/p\u003E","number_decimals":"0","is_test_mode":"","give_version":"4.21.0.1","magnific_options":{"main_class":"give-modal","close_on_bg_click":false},"form_translation":{"payment-mode":"Please select payment mode.","give_first":"Please enter your first name.","give_last":"Please enter your last name.","give_email":"Please enter a valid email address.","give_user_login":"Invalid email address or username.","give_user_pass":"Enter a password.","give_user_pass_confirm":"Enter the password confirmation.","give_agree_to_terms":"You must agree to the terms and conditions."},"confirm_email_sent_message":"Please check your email and click on the link to access your complete donation history.","ajax_vars":{"ajaxurl":"/wp-admin/admin-ajax.php","ajaxNonce":"de3cb9d164","loading":"Loading","select_option":"Please select an option","default_gateway":"manual","permalinks":"1","number_decimals":0},"cookie_hash":"11de94194d6a4c3185c91065793a8967","session_nonce_cookie_name":"wp-give_session_reset_nonce_11de94194d6a4c3185c91065793a8967","session_cookie_name":"wp-give_session_11de94194d6a4c3185c91065793a8967","delete_session_nonce_cookie":"0"};
+var give_global_vars = {"ajaxurl":"/wp-admin/admin-ajax.php","checkout_nonce":"297bb6f212","currency":"USD","currency_sign":"$","currency_pos":"before","thousands_separator":",","decimal_separator":".","no_gateway":"Please select a payment method.","bad_minimum":"The minimum custom donation amount for this form is","bad_maximum":"The maximum custom donation amount for this form is","general_loading":"Loading...","purchase_loading":"Please Wait...","textForOverlayScreen":"\u003Ch3\u003EProcessing...\u003C/h3\u003E\u003Cp\u003EThis will only take a second!\u003C/p\u003E","number_decimals":"0","is_test_mode":"","give_version":"4.21.0.1","magnific_options":{"main_class":"give-modal","close_on_bg_click":false},"form_translation":{"payment-mode":"Please select payment mode.","give_first":"Please enter your first name.","give_last":"Please enter your last name.","give_email":"Please enter a valid email address.","give_user_login":"Invalid email address or username.","give_user_pass":"Enter a password.","give_user_pass_confirm":"Enter the password confirmation.","give_agree_to_terms":"You must agree to the terms and conditions."},"confirm_email_sent_message":"Please check your email and click on the link to access your complete donation history.","ajax_vars":{"ajaxurl":"/wp-admin/admin-ajax.php","ajaxNonce":"6a822a18cd","loading":"Loading","select_option":"Please select an option","default_gateway":"manual","permalinks":"1","number_decimals":0},"cookie_hash":"11de94194d6a4c3185c91065793a8967","session_nonce_cookie_name":"wp-give_session_reset_nonce_11de94194d6a4c3185c91065793a8967","session_cookie_name":"wp-give_session_11de94194d6a4c3185c91065793a8967","delete_session_nonce_cookie":"0"};
 var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"};
 //# sourceURL=give-js-extra
 </script>
@@ -207,7 +207,7 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
         </button>
           </div>
 
-    <div class="gallery-grid">
+    <div class="gallery-grid" data-gallery-grid>
               <button
           type="button"
           class="gallery-item"
@@ -216,7 +216,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/1000-choir-members.jpg"
           data-caption="1000 Choir Members"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/1000-choir-members.jpg" alt="1000 Choir Members" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/1000-choir-members.jpg"
+            alt="1000 Choir Members"
+            decoding="async"
+            loading="eager"
+          >
           <span class="gallery-caption">1000 Choir Members</span>
         </button>
               <button
@@ -227,7 +232,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/1000-voices-wide.jpg"
           data-caption="1000 Voices Wide"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/1000-voices-wide.jpg" alt="1000 Voices Wide" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/1000-voices-wide.jpg"
+            alt="1000 Voices Wide"
+            decoding="async"
+            loading="eager"
+          >
           <span class="gallery-caption">1000 Voices Wide</span>
         </button>
               <button
@@ -238,7 +248,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/UNITY-CONCERT-T.jpeg"
           data-caption="Unity Concert T"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/UNITY-CONCERT-T.jpeg" alt="Unity Concert T" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/UNITY-CONCERT-T.jpeg"
+            alt="Unity Concert T"
+            decoding="async"
+            loading="eager"
+          >
           <span class="gallery-caption">Unity Concert T</span>
         </button>
               <button
@@ -249,7 +264,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium.jpg"
           data-caption="Wakirike Unity Concert Team Visit To Sharks Stadium"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium.jpg" alt="Wakirike Unity Concert Team Visit To Sharks Stadium" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium.jpg"
+            alt="Wakirike Unity Concert Team Visit To Sharks Stadium"
+            decoding="async"
+            loading="eager"
+          >
           <span class="gallery-caption">Wakirike Unity Concert Team Visit To Sharks Stadium</span>
         </button>
               <button
@@ -260,7 +280,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium2a.jpg"
           data-caption="Wakirike Unity Concert Team Visit To Sharks Stadium2a"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium2a.jpg" alt="Wakirike Unity Concert Team Visit To Sharks Stadium2a" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium2a.jpg"
+            alt="Wakirike Unity Concert Team Visit To Sharks Stadium2a"
+            decoding="async"
+            loading="eager"
+          >
           <span class="gallery-caption">Wakirike Unity Concert Team Visit To Sharks Stadium2a</span>
         </button>
               <button
@@ -271,7 +296,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium2b.jpg"
           data-caption="Wakirike Unity Concert Team Visit To Sharks Stadium2b"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium2b.jpg" alt="Wakirike Unity Concert Team Visit To Sharks Stadium2b" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium2b.jpg"
+            alt="Wakirike Unity Concert Team Visit To Sharks Stadium2b"
+            decoding="async"
+            loading="eager"
+          >
           <span class="gallery-caption">Wakirike Unity Concert Team Visit To Sharks Stadium2b</span>
         </button>
               <button
@@ -282,7 +312,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium3.jpg"
           data-caption="Wakirike Unity Concert Team Visit To Sharks Stadium3"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium3.jpg" alt="Wakirike Unity Concert Team Visit To Sharks Stadium3" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium3.jpg"
+            alt="Wakirike Unity Concert Team Visit To Sharks Stadium3"
+            decoding="async"
+            loading="eager"
+          >
           <span class="gallery-caption">Wakirike Unity Concert Team Visit To Sharks Stadium3</span>
         </button>
               <button
@@ -293,7 +328,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium4.jpg"
           data-caption="Wakirike Unity Concert Team Visit To Sharks Stadium4"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium4.jpg" alt="Wakirike Unity Concert Team Visit To Sharks Stadium4" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium4.jpg"
+            alt="Wakirike Unity Concert Team Visit To Sharks Stadium4"
+            decoding="async"
+            loading="eager"
+          >
           <span class="gallery-caption">Wakirike Unity Concert Team Visit To Sharks Stadium4</span>
         </button>
               <button
@@ -304,7 +344,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium5.jpg"
           data-caption="Wakirike Unity Concert Team Visit To Sharks Stadium5"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium5.jpg" alt="Wakirike Unity Concert Team Visit To Sharks Stadium5" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium5.jpg"
+            alt="Wakirike Unity Concert Team Visit To Sharks Stadium5"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Unity Concert Team Visit To Sharks Stadium5</span>
         </button>
               <button
@@ -315,7 +360,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium6.jpg"
           data-caption="Wakirike Unity Concert Team Visit To Sharks Stadium6"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium6.jpg" alt="Wakirike Unity Concert Team Visit To Sharks Stadium6" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium6.jpg"
+            alt="Wakirike Unity Concert Team Visit To Sharks Stadium6"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Unity Concert Team Visit To Sharks Stadium6</span>
         </button>
               <button
@@ -326,7 +376,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium7.jpg"
           data-caption="Wakirike Unity Concert Team Visit To Sharks Stadium7"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium7.jpg" alt="Wakirike Unity Concert Team Visit To Sharks Stadium7" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium7.jpg"
+            alt="Wakirike Unity Concert Team Visit To Sharks Stadium7"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Unity Concert Team Visit To Sharks Stadium7</span>
         </button>
               <button
@@ -337,7 +392,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium8.jpg"
           data-caption="Wakirike Unity Concert Team Visit To Sharks Stadium8"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium8.jpg" alt="Wakirike Unity Concert Team Visit To Sharks Stadium8" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium8.jpg"
+            alt="Wakirike Unity Concert Team Visit To Sharks Stadium8"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Unity Concert Team Visit To Sharks Stadium8</span>
         </button>
               <button
@@ -348,7 +408,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium9.jpg"
           data-caption="Wakirike Unity Concert Team Visit To Sharks Stadium9"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium9.jpg" alt="Wakirike Unity Concert Team Visit To Sharks Stadium9" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/WAKIRIKE-UNITY-CONCERT-Team-Visit-to-Sharks-Stadium9.jpg"
+            alt="Wakirike Unity Concert Team Visit To Sharks Stadium9"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Unity Concert Team Visit To Sharks Stadium9</span>
         </button>
               <button
@@ -359,7 +424,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/Wakirike-Unity-Concert.jpg"
           data-caption="Wakirike Unity Concert"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/Wakirike-Unity-Concert.jpg" alt="Wakirike Unity Concert" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/Wakirike-Unity-Concert.jpg"
+            alt="Wakirike Unity Concert"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Unity Concert</span>
         </button>
               <button
@@ -370,7 +440,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/Wakirike-Unity-Concert2.jpg"
           data-caption="Wakirike Unity Concert2"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/Wakirike-Unity-Concert2.jpg" alt="Wakirike Unity Concert2" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/Wakirike-Unity-Concert2.jpg"
+            alt="Wakirike Unity Concert2"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Unity Concert2</span>
         </button>
               <button
@@ -381,7 +456,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/flyer-unity-concert.jpg"
           data-caption="Flyer Unity Concert"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/flyer-unity-concert.jpg" alt="Flyer Unity Concert" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/flyer-unity-concert.jpg"
+            alt="Flyer Unity Concert"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Flyer Unity Concert</span>
         </button>
               <button
@@ -392,7 +472,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/hallelujah-concerts-2013.jpg"
           data-caption="Hallelujah Concerts 2013"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/hallelujah-concerts-2013.jpg" alt="Hallelujah Concerts 2013" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/hallelujah-concerts-2013.jpg"
+            alt="Hallelujah Concerts 2013"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Hallelujah Concerts 2013</span>
         </button>
               <button
@@ -403,7 +488,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/rehearsals-wakirike-unity-concert.png"
           data-caption="Rehearsals Wakirike Unity Concert"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/rehearsals-wakirike-unity-concert.png" alt="Rehearsals Wakirike Unity Concert" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/rehearsals-wakirike-unity-concert.png"
+            alt="Rehearsals Wakirike Unity Concert"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Rehearsals Wakirike Unity Concert</span>
         </button>
               <button
@@ -414,7 +504,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/concert/rehearsals-wakirike-unity-concert2.png"
           data-caption="Rehearsals Wakirike Unity Concert2"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/concert/rehearsals-wakirike-unity-concert2.png" alt="Rehearsals Wakirike Unity Concert2" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/concert/rehearsals-wakirike-unity-concert2.png"
+            alt="Rehearsals Wakirike Unity Concert2"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Rehearsals Wakirike Unity Concert2</span>
         </button>
               <button
@@ -425,7 +520,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0153.JPG"
           data-caption="Wakirike Development Summit — Photo 1"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0153.JPG" alt="Wakirike Development Summit — Photo 1" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0153.JPG"
+            alt="Wakirike Development Summit — Photo 1"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 1</span>
         </button>
               <button
@@ -436,7 +536,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0162.JPG"
           data-caption="Wakirike Development Summit — Photo 2"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0162.JPG" alt="Wakirike Development Summit — Photo 2" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0162.JPG"
+            alt="Wakirike Development Summit — Photo 2"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 2</span>
         </button>
               <button
@@ -447,7 +552,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0171.JPG"
           data-caption="Wakirike Development Summit — Photo 3"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0171.JPG" alt="Wakirike Development Summit — Photo 3" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0171.JPG"
+            alt="Wakirike Development Summit — Photo 3"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 3</span>
         </button>
               <button
@@ -458,7 +568,12 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0187.JPG"
           data-caption="Wakirike Development Summit — Photo 4"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0187.JPG" alt="Wakirike Development Summit — Photo 4" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0187.JPG"
+            alt="Wakirike Development Summit — Photo 4"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 4</span>
         </button>
               <button
@@ -469,759 +584,1128 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0192.JPG"
           data-caption="Wakirike Development Summit — Photo 5"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0192.JPG" alt="Wakirike Development Summit — Photo 5" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0192.JPG"
+            alt="Wakirike Development Summit — Photo 5"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 5</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0201.JPG"
           data-caption="Wakirike Development Summit — Photo 6"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0201.JPG" alt="Wakirike Development Summit — Photo 6" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0201.JPG"
+            alt="Wakirike Development Summit — Photo 6"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 6</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0208.JPG"
           data-caption="Wakirike Development Summit — Photo 7"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0208.JPG" alt="Wakirike Development Summit — Photo 7" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0208.JPG"
+            alt="Wakirike Development Summit — Photo 7"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 7</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0246.JPG"
           data-caption="Wakirike Development Summit — Photo 8"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0246.JPG" alt="Wakirike Development Summit — Photo 8" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0246.JPG"
+            alt="Wakirike Development Summit — Photo 8"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 8</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0247.JPG"
           data-caption="Wakirike Development Summit — Photo 9"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0247.JPG" alt="Wakirike Development Summit — Photo 9" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0247.JPG"
+            alt="Wakirike Development Summit — Photo 9"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 9</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0248.JPG"
           data-caption="Wakirike Development Summit — Photo 10"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0248.JPG" alt="Wakirike Development Summit — Photo 10" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0248.JPG"
+            alt="Wakirike Development Summit — Photo 10"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 10</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0321.JPG"
           data-caption="Wakirike Development Summit — Photo 11"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0321.JPG" alt="Wakirike Development Summit — Photo 11" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0321.JPG"
+            alt="Wakirike Development Summit — Photo 11"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 11</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0322.JPG"
           data-caption="Wakirike Development Summit — Photo 12"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0322.JPG" alt="Wakirike Development Summit — Photo 12" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0322.JPG"
+            alt="Wakirike Development Summit — Photo 12"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 12</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0327.JPG"
           data-caption="Wakirike Development Summit — Photo 13"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0327.JPG" alt="Wakirike Development Summit — Photo 13" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0327.JPG"
+            alt="Wakirike Development Summit — Photo 13"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 13</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0328.JPG"
           data-caption="Wakirike Development Summit — Photo 14"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0328.JPG" alt="Wakirike Development Summit — Photo 14" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0328.JPG"
+            alt="Wakirike Development Summit — Photo 14"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 14</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0333.JPG"
           data-caption="Wakirike Development Summit — Photo 15"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0333.JPG" alt="Wakirike Development Summit — Photo 15" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0333.JPG"
+            alt="Wakirike Development Summit — Photo 15"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 15</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0334.JPG"
           data-caption="Wakirike Development Summit — Photo 16"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0334.JPG" alt="Wakirike Development Summit — Photo 16" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0334.JPG"
+            alt="Wakirike Development Summit — Photo 16"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 16</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0343.JPG"
           data-caption="Wakirike Development Summit — Photo 17"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0343.JPG" alt="Wakirike Development Summit — Photo 17" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0343.JPG"
+            alt="Wakirike Development Summit — Photo 17"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 17</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0344.JPG"
           data-caption="Wakirike Development Summit — Photo 18"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0344.JPG" alt="Wakirike Development Summit — Photo 18" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0344.JPG"
+            alt="Wakirike Development Summit — Photo 18"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 18</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0349.JPG"
           data-caption="Wakirike Development Summit — Photo 19"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0349.JPG" alt="Wakirike Development Summit — Photo 19" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0349.JPG"
+            alt="Wakirike Development Summit — Photo 19"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 19</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="summit"
           data-src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0350.JPG"
           data-caption="Wakirike Development Summit — Photo 20"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0350.JPG" alt="Wakirike Development Summit — Photo 20" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/summit/summit-DSC_0350.JPG"
+            alt="Wakirike Development Summit — Photo 20"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Development Summit — Photo 20</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="skills"
           data-src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1500.jpg"
           data-caption="Youth Skills Acquisition — Photo 1"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1500.jpg" alt="Youth Skills Acquisition — Photo 1" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1500.jpg"
+            alt="Youth Skills Acquisition — Photo 1"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Youth Skills Acquisition — Photo 1</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="skills"
           data-src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1503.jpg"
           data-caption="Youth Skills Acquisition — Photo 2"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1503.jpg" alt="Youth Skills Acquisition — Photo 2" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1503.jpg"
+            alt="Youth Skills Acquisition — Photo 2"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Youth Skills Acquisition — Photo 2</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="skills"
           data-src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1506.jpg"
           data-caption="Youth Skills Acquisition — Photo 3"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1506.jpg" alt="Youth Skills Acquisition — Photo 3" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1506.jpg"
+            alt="Youth Skills Acquisition — Photo 3"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Youth Skills Acquisition — Photo 3</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="skills"
           data-src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1529.jpg"
           data-caption="Youth Skills Acquisition — Photo 4"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1529.jpg" alt="Youth Skills Acquisition — Photo 4" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1529.jpg"
+            alt="Youth Skills Acquisition — Photo 4"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Youth Skills Acquisition — Photo 4</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="skills"
           data-src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1545.jpg"
           data-caption="Youth Skills Acquisition — Photo 5"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1545.jpg" alt="Youth Skills Acquisition — Photo 5" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1545.jpg"
+            alt="Youth Skills Acquisition — Photo 5"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Youth Skills Acquisition — Photo 5</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="skills"
           data-src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1585_1.JPG"
           data-caption="Youth Skills Acquisition — Photo 6"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1585_1.JPG" alt="Youth Skills Acquisition — Photo 6" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1585_1.JPG"
+            alt="Youth Skills Acquisition — Photo 6"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Youth Skills Acquisition — Photo 6</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="skills"
           data-src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1626.jpg"
           data-caption="Youth Skills Acquisition — Photo 7"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1626.jpg" alt="Youth Skills Acquisition — Photo 7" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1626.jpg"
+            alt="Youth Skills Acquisition — Photo 7"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Youth Skills Acquisition — Photo 7</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="skills"
           data-src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1662.jpg"
           data-caption="Youth Skills Acquisition — Photo 8"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1662.jpg" alt="Youth Skills Acquisition — Photo 8" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1662.jpg"
+            alt="Youth Skills Acquisition — Photo 8"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Youth Skills Acquisition — Photo 8</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="skills"
           data-src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1719.jpg"
           data-caption="Youth Skills Acquisition — Photo 9"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1719.jpg" alt="Youth Skills Acquisition — Photo 9" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1719.jpg"
+            alt="Youth Skills Acquisition — Photo 9"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Youth Skills Acquisition — Photo 9</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="skills"
           data-src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1731_1.JPG"
           data-caption="Youth Skills Acquisition — Photo 10"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1731_1.JPG" alt="Youth Skills Acquisition — Photo 10" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/skills/skills-acquisition-IMG_1731_1.JPG"
+            alt="Youth Skills Acquisition — Photo 10"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Youth Skills Acquisition — Photo 10</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="maternity"
           data-src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_131800.jpg"
           data-caption="Maternal &amp; Child Health — Photo 1"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_131800.jpg" alt="Maternal &amp; Child Health — Photo 1" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_131800.jpg"
+            alt="Maternal &amp; Child Health — Photo 1"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Maternal &amp; Child Health — Photo 1</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="maternity"
           data-src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_131825.jpg"
           data-caption="Maternal &amp; Child Health — Photo 2"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_131825.jpg" alt="Maternal &amp; Child Health — Photo 2" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_131825.jpg"
+            alt="Maternal &amp; Child Health — Photo 2"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Maternal &amp; Child Health — Photo 2</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="maternity"
           data-src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_132136.jpg"
           data-caption="Maternal &amp; Child Health — Photo 3"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_132136.jpg" alt="Maternal &amp; Child Health — Photo 3" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_132136.jpg"
+            alt="Maternal &amp; Child Health — Photo 3"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Maternal &amp; Child Health — Photo 3</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="maternity"
           data-src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_132152.jpg"
           data-caption="Maternal &amp; Child Health — Photo 4"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_132152.jpg" alt="Maternal &amp; Child Health — Photo 4" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_132152.jpg"
+            alt="Maternal &amp; Child Health — Photo 4"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Maternal &amp; Child Health — Photo 4</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="maternity"
           data-src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_132226.jpg"
           data-caption="Maternal &amp; Child Health — Photo 5"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_132226.jpg" alt="Maternal &amp; Child Health — Photo 5" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_132226.jpg"
+            alt="Maternal &amp; Child Health — Photo 5"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Maternal &amp; Child Health — Photo 5</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="maternity"
           data-src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_132257.jpg"
           data-caption="Maternal &amp; Child Health — Photo 6"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_132257.jpg" alt="Maternal &amp; Child Health — Photo 6" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_132257.jpg"
+            alt="Maternal &amp; Child Health — Photo 6"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Maternal &amp; Child Health — Photo 6</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="maternity"
           data-src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_134617.jpg"
           data-caption="Maternal &amp; Child Health — Photo 7"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_134617.jpg" alt="Maternal &amp; Child Health — Photo 7" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_134617.jpg"
+            alt="Maternal &amp; Child Health — Photo 7"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Maternal &amp; Child Health — Photo 7</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="maternity"
           data-src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_134921.jpg"
           data-caption="Maternal &amp; Child Health — Photo 8"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_134921.jpg" alt="Maternal &amp; Child Health — Photo 8" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_134921.jpg"
+            alt="Maternal &amp; Child Health — Photo 8"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Maternal &amp; Child Health — Photo 8</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="maternity"
           data-src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_134949.jpg"
           data-caption="Maternal &amp; Child Health — Photo 9"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_134949.jpg" alt="Maternal &amp; Child Health — Photo 9" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_134949.jpg"
+            alt="Maternal &amp; Child Health — Photo 9"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Maternal &amp; Child Health — Photo 9</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="maternity"
           data-src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_135030.jpg"
           data-caption="Maternal &amp; Child Health — Photo 10"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_135030.jpg" alt="Maternal &amp; Child Health — Photo 10" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/maternity/maternity-IMG_20150620_135030.jpg"
+            alt="Maternal &amp; Child Health — Photo 10"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Maternal &amp; Child Health — Photo 10</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="education"
           data-src="/wp-content/uploads/wakirike-gallery/education/oblwetfl-scholarship-1.jpg"
           data-caption="OBLWETFL Scholarships — Photo 1"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/education/oblwetfl-scholarship-1.jpg" alt="OBLWETFL Scholarships — Photo 1" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/education/oblwetfl-scholarship-1.jpg"
+            alt="OBLWETFL Scholarships — Photo 1"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">OBLWETFL Scholarships — Photo 1</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="education"
           data-src="/wp-content/uploads/wakirike-gallery/education/oblwetfl-scholarship-2.jpg"
           data-caption="OBLWETFL Scholarships — Photo 2"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/education/oblwetfl-scholarship-2.jpg" alt="OBLWETFL Scholarships — Photo 2" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/education/oblwetfl-scholarship-2.jpg"
+            alt="OBLWETFL Scholarships — Photo 2"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">OBLWETFL Scholarships — Photo 2</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="education"
           data-src="/wp-content/uploads/wakirike-gallery/education/oblwetfl-scholarship-4.jpg"
           data-caption="OBLWETFL Scholarships — Photo 3"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/education/oblwetfl-scholarship-4.jpg" alt="OBLWETFL Scholarships — Photo 3" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/education/oblwetfl-scholarship-4.jpg"
+            alt="OBLWETFL Scholarships — Photo 3"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">OBLWETFL Scholarships — Photo 3</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="education"
           data-src="/wp-content/uploads/wakirike-gallery/education/oblwetfl-scholarship-5.jpg"
           data-caption="OBLWETFL Scholarships — Photo 4"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/education/oblwetfl-scholarship-5.jpg" alt="OBLWETFL Scholarships — Photo 4" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/education/oblwetfl-scholarship-5.jpg"
+            alt="OBLWETFL Scholarships — Photo 4"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">OBLWETFL Scholarships — Photo 4</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/office-handover-20161110_130520.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 1"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/office-handover-20161110_130520.jpg" alt="Leadership &amp; Secretariat — Photo 1" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/office-handover-20161110_130520.jpg"
+            alt="Leadership &amp; Secretariat — Photo 1"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 1</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/office-handover-20161110_130623.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 2"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/office-handover-20161110_130623.jpg" alt="Leadership &amp; Secretariat — Photo 2" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/office-handover-20161110_130623.jpg"
+            alt="Leadership &amp; Secretariat — Photo 2"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 2</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/office-handover-20161110_130700.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 3"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/office-handover-20161110_130700.jpg" alt="Leadership &amp; Secretariat — Photo 3" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/office-handover-20161110_130700.jpg"
+            alt="Leadership &amp; Secretariat — Photo 3"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 3</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/office-handover-IMG-20161110-WA0012.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 4"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/office-handover-IMG-20161110-WA0012.jpg" alt="Leadership &amp; Secretariat — Photo 4" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/office-handover-IMG-20161110-WA0012.jpg"
+            alt="Leadership &amp; Secretariat — Photo 4"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 4</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_005.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 5"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_005.jpg" alt="Leadership &amp; Secretariat — Photo 5" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_005.jpg"
+            alt="Leadership &amp; Secretariat — Photo 5"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 5</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_006.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 6"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_006.jpg" alt="Leadership &amp; Secretariat — Photo 6" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_006.jpg"
+            alt="Leadership &amp; Secretariat — Photo 6"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 6</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_008.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 7"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_008.jpg" alt="Leadership &amp; Secretariat — Photo 7" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_008.jpg"
+            alt="Leadership &amp; Secretariat — Photo 7"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 7</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_012.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 8"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_012.jpg" alt="Leadership &amp; Secretariat — Photo 8" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_012.jpg"
+            alt="Leadership &amp; Secretariat — Photo 8"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 8</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_013.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 9"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_013.jpg" alt="Leadership &amp; Secretariat — Photo 9" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_013.jpg"
+            alt="Leadership &amp; Secretariat — Photo 9"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 9</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_014.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 10"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_014.jpg" alt="Leadership &amp; Secretariat — Photo 10" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_014.jpg"
+            alt="Leadership &amp; Secretariat — Photo 10"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 10</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_015.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 11"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_015.jpg" alt="Leadership &amp; Secretariat — Photo 11" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_015.jpg"
+            alt="Leadership &amp; Secretariat — Photo 11"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 11</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_016.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 12"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_016.jpg" alt="Leadership &amp; Secretariat — Photo 12" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_016.jpg"
+            alt="Leadership &amp; Secretariat — Photo 12"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 12</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_020.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 13"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_020.jpg" alt="Leadership &amp; Secretariat — Photo 13" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_020.jpg"
+            alt="Leadership &amp; Secretariat — Photo 13"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 13</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_021.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 14"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_021.jpg" alt="Leadership &amp; Secretariat — Photo 14" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_021.jpg"
+            alt="Leadership &amp; Secretariat — Photo 14"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 14</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_025.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 15"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_025.jpg" alt="Leadership &amp; Secretariat — Photo 15" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_025.jpg"
+            alt="Leadership &amp; Secretariat — Photo 15"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 15</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="leadership"
           data-src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_026.jpg"
           data-caption="Leadership &amp; Secretariat — Photo 16"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_026.jpg" alt="Leadership &amp; Secretariat — Photo 16" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/leadership/professor-ajienka-WP_20150711_026.jpg"
+            alt="Leadership &amp; Secretariat — Photo 16"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Leadership &amp; Secretariat — Photo 16</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="community"
           data-src="/wp-content/uploads/wakirike-gallery/community/Monarch_Okrika-Abam.jpg"
           data-caption="Monarch Okrika Abam"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/community/Monarch_Okrika-Abam.jpg" alt="Monarch Okrika Abam" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/community/Monarch_Okrika-Abam.jpg"
+            alt="Monarch Okrika Abam"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Monarch Okrika Abam</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="community"
           data-src="/wp-content/uploads/wakirike-gallery/community/Wakirike-USA-logo.jpg"
           data-caption="Wakirike Usa Logo"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/community/Wakirike-USA-logo.jpg" alt="Wakirike Usa Logo" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/community/Wakirike-USA-logo.jpg"
+            alt="Wakirike Usa Logo"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Usa Logo</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="community"
           data-src="/wp-content/uploads/wakirike-gallery/community/Wakirike-media-chat-with-Garden-City-Radio.jpg"
           data-caption="Wakirike Media Chat With Garden City Radio"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/community/Wakirike-media-chat-with-Garden-City-Radio.jpg" alt="Wakirike Media Chat With Garden City Radio" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/community/Wakirike-media-chat-with-Garden-City-Radio.jpg"
+            alt="Wakirike Media Chat With Garden City Radio"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Media Chat With Garden City Radio</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="community"
           data-src="/wp-content/uploads/wakirike-gallery/community/WhatsApp-Image-2022-09-23-at-08.54.32-1.jpeg"
           data-caption="Community &amp; Safety Outreach — Photo 4"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/community/WhatsApp-Image-2022-09-23-at-08.54.32-1.jpeg" alt="Community &amp; Safety Outreach — Photo 4" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/community/WhatsApp-Image-2022-09-23-at-08.54.32-1.jpeg"
+            alt="Community &amp; Safety Outreach — Photo 4"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Community &amp; Safety Outreach — Photo 4</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="community"
           data-src="/wp-content/uploads/wakirike-gallery/community/WhatsApp-Image-2022-09-23-at-08.54.32-10.jpeg"
           data-caption="Community &amp; Safety Outreach — Photo 5"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/community/WhatsApp-Image-2022-09-23-at-08.54.32-10.jpeg" alt="Community &amp; Safety Outreach — Photo 5" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/community/WhatsApp-Image-2022-09-23-at-08.54.32-10.jpeg"
+            alt="Community &amp; Safety Outreach — Photo 5"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Community &amp; Safety Outreach — Photo 5</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="community"
           data-src="/wp-content/uploads/wakirike-gallery/community/WhatsApp-Image-2022-09-23-at-08.54.32-2.jpeg"
           data-caption="Community &amp; Safety Outreach — Photo 6"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/community/WhatsApp-Image-2022-09-23-at-08.54.32-2.jpeg" alt="Community &amp; Safety Outreach — Photo 6" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/community/WhatsApp-Image-2022-09-23-at-08.54.32-2.jpeg"
+            alt="Community &amp; Safety Outreach — Photo 6"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Community &amp; Safety Outreach — Photo 6</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="community"
           data-src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1373.JPG"
           data-caption="Community &amp; Safety Outreach — Photo 7"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1373.JPG" alt="Community &amp; Safety Outreach — Photo 7" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1373.JPG"
+            alt="Community &amp; Safety Outreach — Photo 7"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Community &amp; Safety Outreach — Photo 7</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="community"
           data-src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1376.JPG"
           data-caption="Community &amp; Safety Outreach — Photo 8"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1376.JPG" alt="Community &amp; Safety Outreach — Photo 8" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1376.JPG"
+            alt="Community &amp; Safety Outreach — Photo 8"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Community &amp; Safety Outreach — Photo 8</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="community"
           data-src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1385.JPG"
           data-caption="Community &amp; Safety Outreach — Photo 9"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1385.JPG" alt="Community &amp; Safety Outreach — Photo 9" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1385.JPG"
+            alt="Community &amp; Safety Outreach — Photo 9"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Community &amp; Safety Outreach — Photo 9</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="community"
           data-src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1387.JPG"
           data-caption="Community &amp; Safety Outreach — Photo 10"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1387.JPG" alt="Community &amp; Safety Outreach — Photo 10" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1387.JPG"
+            alt="Community &amp; Safety Outreach — Photo 10"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Community &amp; Safety Outreach — Photo 10</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="community"
           data-src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1394.JPG"
           data-caption="Community &amp; Safety Outreach — Photo 11"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1394.JPG" alt="Community &amp; Safety Outreach — Photo 11" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1394.JPG"
+            alt="Community &amp; Safety Outreach — Photo 11"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Community &amp; Safety Outreach — Photo 11</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="community"
           data-src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1401.JPG"
           data-caption="Community &amp; Safety Outreach — Photo 12"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1401.JPG" alt="Community &amp; Safety Outreach — Photo 12" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/community/safety-DSC_1401.JPG"
+            alt="Community &amp; Safety Outreach — Photo 12"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Community &amp; Safety Outreach — Photo 12</span>
         </button>
               <button
           type="button"
-          class="gallery-item"
+          class="gallery-item is-paged-hidden"
           data-gallery-item
           data-cat="community"
           data-src="/wp-content/uploads/wakirike-gallery/community/wakirike-tammy-allaboh.jpeg"
           data-caption="Wakirike Tammy Allaboh"
         >
-          <img src="/wp-content/uploads/wakirike-gallery/community/wakirike-tammy-allaboh.jpeg" alt="Wakirike Tammy Allaboh" loading="lazy">
+          <img
+            src="/wp-content/uploads/wakirike-gallery/community/wakirike-tammy-allaboh.jpeg"
+            alt="Wakirike Tammy Allaboh"
+            decoding="async"
+            loading="lazy"
+          >
           <span class="gallery-caption">Wakirike Tammy Allaboh</span>
         </button>
           </div>
-  </div>
+
+          <div style="text-align:center; margin-top:2rem;">
+        <button type="button" class="btn btn-indigo" id="wdc-load-more-gallery">Load All 92 Photos</button>
+      </div>
+      <script>
+        (function () {
+          var btn = document.getElementById('wdc-load-more-gallery');
+          if (!btn) return;
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.is-paged-hidden').forEach(function (el) {
+              el.classList.remove('is-paged-hidden');
+            });
+            btn.style.display = 'none';
+          });
+          document.querySelectorAll('[data-filter-btn]').forEach(function (fb) {
+            fb.addEventListener('click', function () {
+              document.querySelectorAll('.is-paged-hidden').forEach(function (el) {
+                el.classList.remove('is-paged-hidden');
+              });
+              btn.style.display = 'none';
+            });
+          });
+        })();
+      </script>
+      </div>
 </section>
 
 <section class="section section-alt">
@@ -1383,7 +1867,7 @@ var giveApiSettings = {"root":"/wp-json/give-api/v2/","rest_base":"give-api/v2"}
 <script id="wp-api-fetch-js" src="/wp-includes/js/dist/api-fetch.min.js?ver=6cf932e67c46d9f2e92d"></script>
 <script id="wp-api-fetch-js-after">
 wp.apiFetch.use( wp.apiFetch.createRootURLMiddleware( "/wp-json/" ) );
-wp.apiFetch.nonceMiddleware = wp.apiFetch.createNonceMiddleware( "06a73343af" );
+wp.apiFetch.nonceMiddleware = wp.apiFetch.createNonceMiddleware( "3b8b277cb0" );
 wp.apiFetch.use( wp.apiFetch.nonceMiddleware );
 wp.apiFetch.use( wp.apiFetch.mediaUploadMiddleware );
 wp.apiFetch.nonceEndpoint = "/wp-admin/admin-ajax.php?action=rest-nonce";
@@ -1455,7 +1939,7 @@ wp.date.setSettings( {"l10n":{"locale":"en_US","months":["January","February","M
 <script id="wp-block-editor-js" src="/wp-includes/js/dist/block-editor.min.js?ver=c6b6c0b1f8b4b5c4748c"></script>
 <script id="wp-core-data-js" src="/wp-includes/js/dist/core-data.min.js?ver=26d8066a55a711f6eed8"></script>
 <script data-wp-strategy="defer" defer id="givewp-entities-public-js" src="/wp-content/plugins/give/build/entitiesPublic.js?ver=b759f2adda1f29c50713"></script>
-<script id="wdc-main-js" src="/wp-content/themes/wakirike-modern/assets/js/main.js?ver=1798278392"></script>
+<script id="wdc-main-js" src="/wp-content/themes/wakirike-modern/assets/js/main.js?ver=1798289087"></script>
 <script id="wp-emoji-settings" type="application/json">
 {"baseUrl":"https://s.w.org/images/core/emoji/17.0.2/72x72/","ext":".png","svgUrl":"https://s.w.org/images/core/emoji/17.0.2/svg/","svgExt":".svg","source":{"concatemoji":"/wp-includes/js/wp-emoji-release.min.js?ver=7.2"}}
 </script>
@@ -1468,4 +1952,4 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 </html>
 
 
-<!-- Page supported by LiteSpeed Cache 7.9.5 on 2026-12-26 09:47:16 -->
+<!-- Page supported by LiteSpeed Cache 7.9.5 on 2026-12-26 12:46:09 -->

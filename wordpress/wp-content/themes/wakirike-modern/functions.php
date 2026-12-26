@@ -249,28 +249,48 @@ add_filter('jpeg_quality', static fn(): int => 82);
 add_filter('wp_editor_set_quality', static fn(): int => 82);
 
 /**
+ * Preload Hero Slide 1 on the homepage for instant above-the-fold paint.
+ */
+function wdc_preload_hero_image(): void {
+    if (!is_front_page() || !function_exists('wdc_get_hero_slides')) {
+        return;
+    }
+    $slides = wdc_get_hero_slides();
+    if (!empty($slides[0]['img'])) {
+        $hero_url = wdc_fast_image_url($slides[0]['img'], 'large');
+        echo '<link rel="preload" as="image" href="' . esc_url($hero_url) . '" fetchpriority="high">' . "\n";
+    }
+}
+add_action('wp_head', 'wdc_preload_hero_image', 2);
+
+/**
  * Resolve a full-size Media Library URL to a faster WordPress thumbnail size
- * (e.g. medium_large 768px) when available, dramatically speeding up card grids.
+ * (e.g. medium_large 768px) with transient caching (zero repeated DB queries).
  */
 function wdc_fast_image_url(string $url, string $size = 'medium_large'): string {
-    if ($url === '') {
-        return '';
+    if ($url === '' || str_contains($url, '/themes/wakirike-modern/')) {
+        return $url;
     }
-    static $cache = [];
+    static $map = null;
+    if ($map === null) {
+        $cached = get_transient('wdc_fast_img_map');
+        $map = is_array($cached) ? $cached : [];
+    }
     $key = $size . '|' . $url;
-    if (isset($cache[$key])) {
-        return $cache[$key];
+    if (isset($map[$key])) {
+        return $map[$key];
     }
     $att_id = attachment_url_to_postid($url);
+    $resolved = $url;
     if ($att_id > 0) {
         $sized = wp_get_attachment_image_url($att_id, $size);
         if ($sized) {
-            $cache[$key] = $sized;
-            return $sized;
+            $resolved = $sized;
         }
     }
-    $cache[$key] = $url;
-    return $url;
+    $map[$key] = $resolved;
+    set_transient('wdc_fast_img_map', $map, 12 * HOUR_IN_SECONDS);
+    return $resolved;
 }
 
 /**
@@ -418,9 +438,9 @@ function wdc_get_gallery_items(): array {
 /**
  * Helper: pick a featured image URL for a news post (or authentic Wakirike fallback).
  */
-function wdc_get_post_image(int $post_id): string {
+function wdc_get_post_image(int $post_id, string $size = 'medium_large'): string {
     if (has_post_thumbnail($post_id)) {
-        $url = get_the_post_thumbnail_url($post_id, 'large');
+        $url = get_the_post_thumbnail_url($post_id, $size) ?: get_the_post_thumbnail_url($post_id, 'large');
         if ($url) {
             return esc_url($url);
         }

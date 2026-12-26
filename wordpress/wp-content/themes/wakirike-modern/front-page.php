@@ -8,15 +8,13 @@ declare(strict_types=1);
 
 get_header();
 
-$programs          = wdc_get_programs();
-$all_gallery       = wdc_get_gallery_items();
-$total_photos      = count($all_gallery);
-$publications      = array_slice(wdc_get_publications(), 0, 6);
+$programs           = wdc_get_programs();
+$all_gallery        = wdc_get_gallery_items();
+$total_photos       = count($all_gallery);
+$publications       = array_slice(wdc_get_publications(), 0, 6);
 $wdc_youtube_url    = get_theme_mod('wdc_youtube_url', 'https://www.youtube.com/@jebjerism');
 $wdc_youtube_label  = get_theme_mod('wdc_youtube_label', 'Wàkìrìkè Sè Media');
 $wdc_yt_vid         = trim((string) get_theme_mod('wdc_youtube_video_id', 's0E-nyjz_Os'));
-$wdc_member_url     = get_theme_mod('wdc_member_url', 'https://forms.gle/VEnx889mBvhUKTTP7');
-$wdc_employment_url = get_theme_mod('wdc_employment_url', 'https://docs.google.com/forms/d/e/1FAIpQLScXYd-0tmsPA2mvJpz8bzobwTyjjkoXaH_yFMNzeWuRZq3izQ/viewform');
 
 // Pick 12 balanced photos across categories for the Home preview
 $gallery = [];
@@ -31,19 +29,23 @@ foreach ($all_gallery as $item) {
         break;
     }
 }
-?>
 
-<?php
 $hero_slides = wdc_get_hero_slides();
 ?>
+
 <section class="hero hero-cinematic" data-hero-slider>
   <div class="hero-bg-slides" aria-hidden="true">
     <?php foreach ($hero_slides as $idx => $slide) : ?>
+      <?php $slide_url = wdc_fast_image_url($slide['img'], 'large'); ?>
       <div
         class="hero-bg-slide<?php echo $idx === 0 ? ' is-active' : ''; ?>"
         data-hero-slide="<?php echo esc_attr((string) $idx); ?>"
         data-slide-title="<?php echo esc_attr($slide['title']); ?>"
-        style="background-image:url('<?php echo esc_url($slide['img']); ?>');"
+        <?php if ($idx === 0) : ?>
+          style="background-image:url('<?php echo esc_url($slide_url); ?>');"
+        <?php else : ?>
+          data-bg-url="<?php echo esc_url($slide_url); ?>"
+        <?php endif; ?>
       ></div>
     <?php endforeach; ?>
     <div class="hero-bg-overlay"></div>
@@ -108,7 +110,12 @@ $hero_slides = wdc_get_hero_slides();
 <section class="section">
   <div class="container about-grid">
     <div class="about-image-wrap">
-      <img src="<?php echo esc_url(function_exists('wdc_get_home_about_image') ? wdc_get_home_about_image() : wdc_asset('images/about-secretariat.jpg')); ?>" alt="Wakirike Development Coalition">
+      <img
+        src="<?php echo esc_url(wdc_fast_image_url(function_exists('wdc_get_home_about_image') ? wdc_get_home_about_image() : wdc_asset('images/about-secretariat.jpg'), 'medium_large')); ?>"
+        alt="Wakirike Development Coalition"
+        decoding="async"
+        loading="lazy"
+      >
     </div>
     <div>
       <span class="eyebrow">Who We Are</span>
@@ -127,6 +134,136 @@ $hero_slides = wdc_get_hero_slides();
   </div>
 </section>
 
+<!-- 1. LATEST NEWS & ANNOUNCEMENTS -->
+<section class="section section-alt">
+  <div class="container">
+    <div class="section-header-row">
+      <div class="section-header">
+        <span class="eyebrow">Newsroom</span>
+        <h2>Latest News &amp; Announcements</h2>
+        <p>Updates from the Board of Trustees, community chapters, and project teams.</p>
+      </div>
+      <a class="btn btn-outline" href="<?php echo esc_url(home_url('/news/')); ?>">All News</a>
+    </div>
+
+    <div class="card-grid-3">
+      <?php
+      $recent_posts = new WP_Query([
+          'post_type'      => 'post',
+          'posts_per_page' => 3,
+          'post_status'    => 'publish',
+      ]);
+
+      if ($recent_posts->have_posts()) :
+          while ($recent_posts->have_posts()) :
+              $recent_posts->the_post();
+              ?>
+              <article class="card">
+                <div class="card-media">
+                  <img src="<?php echo wdc_get_post_image(get_the_ID(), 'medium_large'); ?>" alt="<?php echo esc_attr(get_the_title()); ?>" decoding="async" loading="lazy">
+                </div>
+                <div class="card-body">
+                  <span class="eyebrow" style="margin-bottom:0.45rem;"><?php echo esc_html(get_the_date()); ?></span>
+                  <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
+                  <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 24)); ?></p>
+                  <a class="card-link" href="<?php the_permalink(); ?>">Read Article &rarr;</a>
+                </div>
+              </article>
+              <?php
+          endwhile;
+          wp_reset_postdata();
+      else :
+          ?>
+          <p>No announcements published yet.</p>
+      <?php endif; ?>
+    </div>
+  </div>
+</section>
+
+<!-- 2. WAKIRIKE ADVERTISEMENTS & UPCOMING EVENTS -->
+<section class="section">
+  <div class="container">
+    <div class="section-header-row">
+      <div class="section-header">
+        <span class="eyebrow">Adverts, Flyers &amp; Events</span>
+        <h2>Wakirike Advertisements &amp; Upcoming Events</h2>
+        <p>Upcoming Wakirike community events, partner promotions, and business listings across Rivers State and the diaspora.</p>
+      </div>
+      <a class="btn btn-outline" href="<?php echo esc_url(home_url('/advertisements/')); ?>">View All Adverts &amp; Events</a>
+    </div>
+
+    <?php
+    $ad_type_labels = [
+        'event'     => 'Upcoming Event',
+        'business'  => 'Business Advert',
+        'sponsored' => 'Sponsored Promotion',
+        'notice'    => 'Community Notice',
+    ];
+    $home_adverts = new WP_Query([
+        'post_type'      => 'wdc_advert',
+        'post_status'    => 'publish',
+        'posts_per_page' => 3,
+        'meta_key'       => '_wdc_ad_featured',
+        'orderby'        => ['meta_value' => 'DESC', 'date' => 'DESC'],
+    ]);
+    ?>
+
+    <?php if ($home_adverts->have_posts()) : ?>
+      <div class="card-grid-3">
+        <?php
+        while ($home_adverts->have_posts()) :
+            $home_adverts->the_post();
+            $ad_id    = get_the_ID();
+            $ad_type  = (string) get_post_meta($ad_id, '_wdc_ad_type', true) ?: 'event';
+            $ad_label = $ad_type_labels[$ad_type] ?? 'Upcoming Event';
+            $ad_date  = (string) get_post_meta($ad_id, '_wdc_ad_date', true);
+            $ad_venue = (string) get_post_meta($ad_id, '_wdc_ad_venue', true);
+            $ad_cta_l = (string) get_post_meta($ad_id, '_wdc_ad_cta_label', true);
+            $ad_cta_u = (string) get_post_meta($ad_id, '_wdc_ad_cta_url', true);
+            $ad_thumb = has_post_thumbnail($ad_id) ? (string) (get_the_post_thumbnail_url($ad_id, 'medium_large') ?: get_the_post_thumbnail_url($ad_id, 'large')) : '';
+            $ad_full  = has_post_thumbnail($ad_id) ? (string) get_the_post_thumbnail_url($ad_id, 'large') : '';
+            ?>
+            <article class="card">
+              <?php if ($ad_thumb !== '') : ?>
+                <div class="card-media" data-gallery-item data-src="<?php echo esc_url($ad_full); ?>" data-caption="<?php echo esc_attr(get_the_title()); ?>" style="background:#100b2c; aspect-ratio:4/3; cursor:pointer;" title="Click flyer to enlarge">
+                  <img src="<?php echo esc_url($ad_thumb); ?>" alt="<?php echo esc_attr(get_the_title()); ?>" style="object-fit:contain;" decoding="async" loading="lazy">
+                  <span class="card-tag"><?php echo esc_html($ad_label); ?></span>
+                </div>
+              <?php endif; ?>
+              <div class="card-body">
+                <h3><?php the_title(); ?></h3>
+                <?php if ($ad_date !== '' || $ad_venue !== '') : ?>
+                  <div class="report-meta" style="margin-bottom:0.55rem;">
+                    <?php if ($ad_date !== '') : ?><div><strong>Date:</strong> <?php echo esc_html($ad_date); ?></div><?php endif; ?>
+                    <?php if ($ad_venue !== '') : ?><div><strong>Venue:</strong> <?php echo esc_html($ad_venue); ?></div><?php endif; ?>
+                  </div>
+                <?php endif; ?>
+                <p><?php echo esc_html(wp_trim_words(wp_strip_all_tags(get_the_content()), 22)); ?></p>
+                <?php if ($ad_cta_l !== '' && $ad_cta_u !== '') : ?>
+                  <a class="card-link" href="<?php echo esc_url($ad_cta_u); ?>" target="_blank" rel="noopener noreferrer"><?php echo esc_html($ad_cta_l); ?> &rarr;</a>
+                <?php else : ?>
+                  <a class="card-link" href="<?php echo esc_url(home_url('/advertisements/')); ?>">View Details &rarr;</a>
+                <?php endif; ?>
+              </div>
+            </article>
+            <?php
+        endwhile;
+        wp_reset_postdata();
+        ?>
+      </div>
+    <?php else : ?>
+      <div class="wdc-form" style="display:flex; align-items:center; justify-content:space-between; gap:1.5rem; flex-wrap:wrap;">
+        <div>
+          <h3 style="margin-bottom:0.3rem;">Promote Your Brand or Upcoming Wakirike Event</h3>
+          <p style="margin:0; color:var(--wdc-muted);">Explore our Bronze to Platinum sponsorship packages to feature your business advert or event flyer here.</p>
+        </div>
+        <a class="btn btn-primary" href="<?php echo esc_url(home_url('/advertise/')); ?>">Sponsorship Packages &rarr;</a>
+      </div>
+    <?php endif; ?>
+  </div>
+</section>
+
+<!-- 3. FLAGSHIP COMMUNITY PROGRAMS -->
 <section class="section section-alt">
   <div class="container">
     <div class="section-header-row">
@@ -142,7 +279,7 @@ $hero_slides = wdc_get_hero_slides();
       <?php foreach ($programs as $program) : ?>
         <article class="card">
           <div class="card-media">
-            <img src="<?php echo esc_url($program['image']); ?>" alt="<?php echo esc_attr($program['title']); ?>" loading="lazy">
+            <img src="<?php echo esc_url(wdc_fast_image_url($program['image'], 'medium_large')); ?>" alt="<?php echo esc_attr($program['title']); ?>" decoding="async" loading="lazy">
             <span class="card-tag"><?php echo esc_html($program['category']); ?></span>
           </div>
           <div class="card-body">
@@ -156,6 +293,7 @@ $hero_slides = wdc_get_hero_slides();
   </div>
 </section>
 
+<!-- 4. COMMUNITY PHOTO GALLERY -->
 <section class="section">
   <div class="container">
     <div class="section-header-row">
@@ -177,7 +315,7 @@ $hero_slides = wdc_get_hero_slides();
           data-src="<?php echo esc_url($item['src']); ?>"
           data-caption="<?php echo esc_attr($item['caption']); ?>"
         >
-          <img src="<?php echo esc_url($item['src']); ?>" alt="<?php echo esc_attr($item['caption']); ?>" loading="lazy">
+          <img src="<?php echo esc_url(wdc_fast_image_url($item['src'], 'medium_large')); ?>" alt="<?php echo esc_attr($item['caption']); ?>" decoding="async" loading="lazy">
           <span class="gallery-caption"><?php echo esc_html($item['caption']); ?></span>
         </button>
       <?php endforeach; ?>
@@ -185,6 +323,7 @@ $hero_slides = wdc_get_hero_slides();
   </div>
 </section>
 
+<!-- 5. WATCH WAKIRIKE ON YOUTUBE -->
 <section class="section" style="padding-top:0;">
   <div class="container">
     <div class="youtube-showcase">
@@ -222,7 +361,7 @@ $hero_slides = wdc_get_hero_slides();
           </div>
         <?php else : ?>
           <a class="youtube-preview-card" href="<?php echo esc_url($wdc_youtube_url); ?>" target="_blank" rel="noopener" aria-label="Watch Wakirike Development Coalition on YouTube">
-            <img src="<?php echo wdc_asset('images/hero-unity-concert.jpg'); ?>" alt="Watch Wakirike Development Coalition on YouTube" loading="lazy">
+            <img src="<?php echo wdc_asset('images/hero-unity-concert.jpg'); ?>" alt="Watch Wakirike Development Coalition on YouTube" decoding="async" loading="lazy">
             <span class="youtube-play-badge">
               <span class="youtube-play-circle">
                 <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
@@ -235,6 +374,7 @@ $hero_slides = wdc_get_hero_slides();
   </div>
 </section>
 
+<!-- 6. ANNUAL REPORTS & PUBLICATIONS -->
 <section class="section section-alt">
   <div class="container">
     <div class="section-header-row">
@@ -261,52 +401,8 @@ $hero_slides = wdc_get_hero_slides();
   </div>
 </section>
 
+<!-- 7. PARTNER WITH WAKIRIKE DEVELOPMENT COALITION -->
 <section class="section">
-  <div class="container">
-    <div class="section-header-row">
-      <div class="section-header">
-        <span class="eyebrow">Newsroom</span>
-        <h2>Latest News &amp; Announcements</h2>
-        <p>Updates from the Board of Trustees, community chapters, and project teams.</p>
-      </div>
-      <a class="btn btn-outline" href="<?php echo esc_url(home_url('/news/')); ?>">All News</a>
-    </div>
-
-    <div class="card-grid-3">
-      <?php
-      $recent_posts = new WP_Query([
-          'post_type'      => 'post',
-          'posts_per_page' => 3,
-          'post_status'    => 'publish',
-      ]);
-
-      if ($recent_posts->have_posts()) :
-          while ($recent_posts->have_posts()) :
-              $recent_posts->the_post();
-              ?>
-              <article class="card">
-                <div class="card-media">
-                  <img src="<?php echo wdc_get_post_image(get_the_ID()); ?>" alt="<?php echo esc_attr(get_the_title()); ?>" loading="lazy">
-                </div>
-                <div class="card-body">
-                  <span class="eyebrow" style="margin-bottom:0.45rem;"><?php echo esc_html(get_the_date()); ?></span>
-                  <h3><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h3>
-                  <p><?php echo esc_html(wp_trim_words(get_the_excerpt(), 24)); ?></p>
-                  <a class="card-link" href="<?php the_permalink(); ?>">Read Article &rarr;</a>
-                </div>
-              </article>
-              <?php
-          endwhile;
-          wp_reset_postdata();
-      else :
-          ?>
-          <p>No announcements published yet.</p>
-      <?php endif; ?>
-    </div>
-  </div>
-</section>
-
-<section class="section" style="padding-top:1rem;">
   <div class="container">
     <div class="cta-banner">
       <div>

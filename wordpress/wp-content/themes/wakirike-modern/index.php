@@ -24,7 +24,7 @@ get_header();
         <?php while (have_posts()) : the_post(); ?>
           <article class="card">
             <div class="card-media">
-              <img src="<?php echo wdc_get_post_image(get_the_ID()); ?>" alt="<?php echo esc_attr(get_the_title()); ?>" loading="lazy">
+              <img src="<?php echo wdc_get_post_image(get_the_ID(), 'medium_large'); ?>" alt="<?php echo esc_attr(get_the_title()); ?>" decoding="async" loading="lazy">
             </div>
             <div class="card-body">
               <span class="eyebrow" style="margin-bottom:0.45rem;"><?php echo esc_html(get_the_date()); ?></span>

@@ -10,14 +10,32 @@
     let current = 0;
     let timer = null;
 
+    const ensureSlideBg = function (slideEl) {
+      if (!slideEl) return;
+      const deferred = slideEl.getAttribute('data-bg-url');
+      if (deferred) {
+        slideEl.style.backgroundImage = "url('" + deferred + "')";
+        slideEl.removeAttribute('data-bg-url');
+      }
+    };
+
     const showHeroSlide = function (idx) {
       current = (idx + slides.length) % slides.length;
+      ensureSlideBg(slides[current]);
+      ensureSlideBg(slides[(current + 1) % slides.length]);
       slides.forEach(function (s, i) { s.classList.toggle('is-active', i === current); });
       dots.forEach(function (d, i) { d.classList.toggle('is-active', i === current); });
       if (captionEl && slides[current]) {
         captionEl.textContent = 'Now showing: ' + (slides[current].getAttribute('data-slide-title') || '');
       }
     };
+
+    // Defer loading extra hero slide images until after initial paint
+    window.addEventListener('load', function () {
+      window.setTimeout(function () {
+        if (slides[1]) ensureSlideBg(slides[1]);
+      }, 1500);
+    });
 
     const startAuto = function () {
       if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

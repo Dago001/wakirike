@@ -24,7 +24,7 @@ $programs = wdc_get_programs();
       <?php foreach ($programs as $program) : ?>
         <article class="card">
           <div class="card-media">
-            <img src="<?php echo esc_url($program['image']); ?>" alt="<?php echo esc_attr($program['title']); ?>" loading="lazy">
+            <img src="<?php echo esc_url(wdc_fast_image_url($program['image'], 'medium_large')); ?>" alt="<?php echo esc_attr($program['title']); ?>" decoding="async" loading="lazy">
             <span class="card-tag"><?php echo esc_html($program['category']); ?></span>
           </div>
           <div class="card-body">

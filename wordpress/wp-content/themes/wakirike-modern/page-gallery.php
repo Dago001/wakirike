@@ -52,21 +52,52 @@ $filters = [
       <?php endforeach; ?>
     </div>
 
-    <div class="gallery-grid">
-      <?php foreach ($gallery as $item) : ?>
+    <div class="gallery-grid" data-gallery-grid>
+      <?php foreach ($gallery as $idx => $item) : ?>
         <button
           type="button"
-          class="gallery-item"
+          class="gallery-item<?php echo $idx >= 24 ? ' is-paged-hidden' : ''; ?>"
           data-gallery-item
           data-cat="<?php echo esc_attr($item['cat']); ?>"
           data-src="<?php echo esc_url($item['src']); ?>"
           data-caption="<?php echo esc_attr($item['caption']); ?>"
         >
-          <img src="<?php echo esc_url($item['src']); ?>" alt="<?php echo esc_attr($item['caption']); ?>" loading="lazy">
+          <img
+            src="<?php echo esc_url(wdc_fast_image_url($item['src'], 'medium_large')); ?>"
+            alt="<?php echo esc_attr($item['caption']); ?>"
+            decoding="async"
+            loading="<?php echo $idx < 8 ? 'eager' : 'lazy'; ?>"
+          >
           <span class="gallery-caption"><?php echo esc_html($item['caption']); ?></span>
         </button>
       <?php endforeach; ?>
     </div>
+
+    <?php if (count($gallery) > 24) : ?>
+      <div style="text-align:center; margin-top:2rem;">
+        <button type="button" class="btn btn-indigo" id="wdc-load-more-gallery">Load All <?php echo esc_html((string) count($gallery)); ?> Photos</button>
+      </div>
+      <script>
+        (function () {
+          var btn = document.getElementById('wdc-load-more-gallery');
+          if (!btn) return;
+          btn.addEventListener('click', function () {
+            document.querySelectorAll('.is-paged-hidden').forEach(function (el) {
+              el.classList.remove('is-paged-hidden');
+            });
+            btn.style.display = 'none';
+          });
+          document.querySelectorAll('[data-filter-btn]').forEach(function (fb) {
+            fb.addEventListener('click', function () {
+              document.querySelectorAll('.is-paged-hidden').forEach(function (el) {
+                el.classList.remove('is-paged-hidden');
+              });
+              btn.style.display = 'none';
+            });
+          });
+        })();
+      </script>
+    <?php endif; ?>
   </div>
 </section>
 

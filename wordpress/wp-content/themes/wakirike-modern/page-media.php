@@ -26,18 +26,19 @@ $videos = [
 
 <section class="section">
   <div class="container">
-    <div class="youtube-showcase" style="margin-bottom:3.5rem;">
+    <div class="youtube-showcase" style="margin-bottom:3.5rem; grid-template-columns:1fr;">
       <div>
         <span class="eyebrow" style="color:#8bf5b8;">Live Community Broadcast</span>
         <h2>Wàkìrìkè Sè Internet Radio</h2>
-        <p>
+        <p style="max-width:68ch;">
           Our community internet radio station broadcasts cultural programs, <em>OTOKUPAKASAM</em>, gospel &amp; Wakirike folklore music, and coalition updates to Wakirike sons and daughters worldwide.
         </p>
         <div class="hero-actions">
-          <a class="btn btn-primary" href="https://www.radio.wakirike.org" target="_blank" rel="noopener">Open radio.wakirike.org &rarr;</a>
+          <a class="btn btn-primary" href="https://radio.wakirike.org/" target="_blank" rel="noopener">Open radio.wakirike.org &rarr;</a>
           <a class="btn btn-youtube" href="<?php echo esc_url($wdc_youtube_url); ?>" target="_blank" rel="noopener">Visit YouTube Channel</a>
         </div>
       </div>
+      <?php if (false) : /* Embedded Radiojar player temporarily disabled */ ?>
       <div style="background:#ffffff; border-radius:16px; padding:1rem; box-shadow:var(--wdc-shadow-md);">
         <iframe
           src="https://www.radiojar.com/widget/radio/6hhdy72qvzzuv/player/?trackinfo&show_now"
@@ -46,6 +47,7 @@ $videos = [
           loading="lazy"
         ></iframe>
       </div>
+      <?php endif; ?>
     </div>
 
     <div class="section-header">

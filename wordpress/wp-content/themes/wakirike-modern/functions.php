@@ -11,9 +11,10 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('WDC_THEME_VERSION', '1.1.0');
+define('WDC_THEME_VERSION', '1.2.0');
 
 require_once get_template_directory() . '/inc/photo-manager.php';
+require_once get_template_directory() . '/inc/employment-db.php';
 
 /**
  * Theme setup.
@@ -55,18 +56,21 @@ function wdc_enqueue_assets(): void {
         null
     );
 
+    $css_ver = (string) (filemtime(get_stylesheet_directory() . '/style.css') ?: WDC_THEME_VERSION);
+    $js_ver  = (string) (filemtime(get_template_directory() . '/assets/js/main.js') ?: WDC_THEME_VERSION);
+
     wp_enqueue_style(
         'wdc-style',
         get_stylesheet_uri(),
         ['wdc-google-fonts'],
-        WDC_THEME_VERSION
+        $css_ver
     );
 
     wp_enqueue_script(
         'wdc-main',
         get_template_directory_uri() . '/assets/js/main.js',
         [],
-        WDC_THEME_VERSION,
+        $js_ver,
         true
     );
 }

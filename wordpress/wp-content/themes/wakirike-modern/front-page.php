@@ -316,7 +316,7 @@ $hero_slides = wdc_get_hero_slides();
       <div class="hero-actions">
         <a class="btn btn-primary" href="<?php echo esc_url(home_url('/donate/')); ?>">Make a Donation</a>
         <a class="btn btn-outline-light" href="<?php echo esc_url($wdc_member_url); ?>" target="_blank" rel="noopener">Become a Member</a>
-        <a class="btn btn-outline-light" href="<?php echo esc_url($wdc_employment_url); ?>" target="_blank" rel="noopener">Employment Database</a>
+        <a class="btn btn-outline-light" href="<?php echo esc_url(home_url('/employment-database/')); ?>">Employment Database</a>
       </div>
     </div>
   </div>

@@ -199,17 +199,27 @@
       } catch (e) {}
     };
 
+    const openAd = function () {
+      adModal.style.display = 'flex';
+      window.requestAnimationFrame(function () {
+        adModal.classList.add('is-open');
+        adModal.setAttribute('aria-hidden', 'false');
+      });
+    };
+
     const closeAd = function () {
       adModal.classList.remove('is-open');
       adModal.setAttribute('aria-hidden', 'true');
       markSeen();
+      window.setTimeout(function () {
+        if (!adModal.classList.contains('is-open')) {
+          adModal.style.display = 'none';
+        }
+      }, 300);
     };
 
     if (!alreadySeen()) {
-      window.setTimeout(function () {
-        adModal.classList.add('is-open');
-        adModal.setAttribute('aria-hidden', 'false');
-      }, Math.max(0, delaySec) * 1000);
+      window.setTimeout(openAd, Math.max(0, delaySec) * 1000);
     }
 
     adModal.querySelectorAll('[data-ad-close]').forEach(function (btn) {

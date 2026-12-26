@@ -59,7 +59,7 @@ $wdc_employment_url = get_theme_mod('wdc_employment_url', 'https://docs.google.c
           <li><a href="<?php echo esc_url(home_url('/advertise/')); ?>">Advertise &amp; Sponsor</a></li>
           <li><a href="<?php echo esc_url(home_url('/tickets/')); ?>">Unity Concert Tickets</a></li>
           <li><a href="<?php echo esc_url($wdc_member_url); ?>" target="_blank" rel="noopener">Become a Member &rarr;</a></li>
-          <li><a href="<?php echo esc_url($wdc_employment_url); ?>" target="_blank" rel="noopener">Employment Database &rarr;</a></li>
+          <li><a href="<?php echo esc_url(home_url('/employment-database/')); ?>">Employment Database</a></li>
           <li><a href="<?php echo esc_url(home_url('/reports/')); ?>">Annual Reports (PDFs)</a></li>
         </ul>
       </div>
@@ -154,6 +154,7 @@ if (!empty($ad_cfg['enabled'])) :
       aria-modal="true"
       aria-label="<?php echo esc_attr((string) $ad_cfg['title']); ?>"
       aria-hidden="true"
+      style="display:none;"
     >
       <div class="wdc-ad-card">
         <button class="wdc-ad-close" type="button" data-ad-close aria-label="Close advertisement">&times;</button>

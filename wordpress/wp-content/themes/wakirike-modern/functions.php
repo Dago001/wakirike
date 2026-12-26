@@ -11,7 +11,9 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
-define('WDC_THEME_VERSION', '1.0.0');
+define('WDC_THEME_VERSION', '1.1.0');
+
+require_once get_template_directory() . '/inc/photo-manager.php';
 
 /**
  * Theme setup.
@@ -245,6 +247,10 @@ function wdc_asset(string $path): string {
  * @return array<int, array<string, string>>
  */
 function wdc_get_programs(): array {
+    $saved = get_option('wdc_custom_programs', []);
+    if (is_array($saved) && !empty($saved)) {
+        return $saved;
+    }
     return [
         [
             'title'    => 'Youth Skills Acquisition Project',
@@ -307,6 +313,18 @@ function wdc_get_gallery_items(): array {
     ];
 
     $items = [];
+    $custom_gallery = get_option('wdc_custom_gallery_items', []);
+    if (is_array($custom_gallery)) {
+        foreach ($custom_gallery as $cg) {
+            if (!empty($cg['src'])) {
+                $items[] = [
+                    'src'     => esc_url_raw((string) $cg['src']),
+                    'cat'     => sanitize_key((string) ($cg['cat'] ?? 'community')),
+                    'caption' => sanitize_text_field((string) ($cg['caption'] ?? 'Wakirike Community Photo')),
+                ];
+            }
+        }
+    }
     if (is_dir($gal_dir)) {
         foreach ($cat_labels as $slug => $label) {
             $sub_dir = $gal_dir . '/' . $slug;

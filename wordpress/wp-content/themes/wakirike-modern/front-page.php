@@ -34,13 +34,7 @@ foreach ($all_gallery as $item) {
 ?>
 
 <?php
-$hero_slides = [
-    ['img' => wdc_asset('images/hero-unity-concert.jpg'),  'title' => 'Wakirike Unity Concert of 1,000 Voices'],
-    ['img' => wdc_asset('images/program-skills.jpg'),      'title' => 'Youth Skills Acquisition Project'],
-    ['img' => wdc_asset('images/program-summit.jpg'),      'title' => 'Wakirike Development Summit'],
-    ['img' => wdc_asset('images/program-maternity.jpg'),   'title' => 'Maternal & Child Health Support'],
-    ['img' => wdc_asset('images/program-scholarship.jpg'), 'title' => 'OBLWETFL Scholarship Program'],
-];
+$hero_slides = wdc_get_hero_slides();
 ?>
 <section class="hero hero-cinematic" data-hero-slider>
   <div class="hero-bg-slides" aria-hidden="true">

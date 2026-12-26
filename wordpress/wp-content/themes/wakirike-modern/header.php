@@ -41,9 +41,7 @@ $donate_href      = $wdc_donate_url !== '' ? $wdc_donate_url : home_url('/donate
           YouTube
         </a>
       <?php endif; ?>
-      <?php if ($wdc_member_url !== '') : ?>
-        <a href="<?php echo esc_url($wdc_member_url); ?>" target="_blank" rel="noopener" style="color:#8bf5b8; font-weight:700;">Become a Member &rarr;</a>
-      <?php endif; ?>
+      <a href="<?php echo esc_url(home_url('/become-a-member/')); ?>" style="color:#8bf5b8; font-weight:700;">Become a Member &rarr;</a>
     </div>
   </div>
 </div>

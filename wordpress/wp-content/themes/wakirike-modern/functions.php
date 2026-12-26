@@ -15,6 +15,7 @@ define('WDC_THEME_VERSION', '1.2.0');
 
 require_once get_template_directory() . '/inc/photo-manager.php';
 require_once get_template_directory() . '/inc/employment-db.php';
+require_once get_template_directory() . '/inc/members-db.php';
 
 /**
  * Theme setup.

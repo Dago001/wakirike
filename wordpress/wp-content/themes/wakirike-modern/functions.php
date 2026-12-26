@@ -432,23 +432,86 @@ function wdc_get_publications(): array {
  * Fallback navigation menu if none assigned yet.
  */
 function wdc_fallback_menu(): void {
-    $pages = [
-        'Home'      => home_url('/'),
-        'About Us'  => home_url('/about/'),
-        'Programs'  => home_url('/programs/'),
-        'Media'     => home_url('/media/'),
-        'Gallery'   => home_url('/gallery/'),
-        'Reports'   => home_url('/reports/'),
-        'Advertise' => home_url('/advertise/'),
-        'Tickets'   => home_url('/tickets/'),
-        'News'      => home_url('/news/'),
-        'Contact'   => home_url('/contact/'),
-    ];
     echo '<ul>';
-    foreach ($pages as $label => $url) {
-        echo '<li><a href="' . esc_url($url) . '">' . esc_html($label) . '</a></li>';
-    }
+    echo '<li><a href="' . esc_url(home_url('/')) . '">Home</a></li>';
+    echo '<li><a href="' . esc_url(home_url('/about/')) . '">About</a></li>';
+    echo '<li><a href="' . esc_url(home_url('/programs/')) . '">Programs</a></li>';
+    echo '<li class="menu-item-has-children"><a href="' . esc_url(home_url('/media/')) . '">Media Hub</a>';
+    echo '<ul class="sub-menu">';
+    echo '<li><a href="' . esc_url(home_url('/media/')) . '">Media</a></li>';
+    echo '<li><a href="' . esc_url(home_url('/gallery/')) . '">Gallery</a></li>';
+    echo '<li><a href="' . esc_url(home_url('/news/')) . '">News</a></li>';
+    echo '<li><a href="https://language.wakirike.org" target="_blank" rel="noopener noreferrer">Language App &rarr;</a></li>';
+    echo '<li><a href="https://radio.wakirike.org/" target="_blank" rel="noopener noreferrer">Wàkìrìkè Radio &rarr;</a></li>';
+    echo '</ul></li>';
+    echo '<li><a href="' . esc_url(home_url('/advertise/')) . '">Advertise</a></li>';
+    echo '<li><a href="' . esc_url(home_url('/tickets/')) . '">Tickets</a></li>';
+    echo '<li><a href="' . esc_url(home_url('/reports/')) . '">Reports</a></li>';
+    echo '<li><a href="' . esc_url(home_url('/contact/')) . '">Contact</a></li>';
     echo '</ul>';
+}
+
+/**
+ * Helper: rebuild the clean Wakirike Primary Menu with Media Hub dropdown.
+ */
+function wdc_build_primary_menu(int $home_id, int $about_id, int $programs_id, int $media_id, int $gallery_id, int $advertise_id, int $tickets_id, int $reports_id, int $news_id, int $contact_id): int {
+    $menu_name = 'Wakirike Primary Menu';
+    $menu_obj  = wp_get_nav_menu_object($menu_name);
+    if ($menu_obj) {
+        wp_delete_nav_menu($menu_obj->term_id);
+    }
+    $menu_id = (int) wp_create_nav_menu($menu_name);
+
+    $add_page = static function (string $label, int $pid, int $parent_id = 0) use ($menu_id): int {
+        if ($pid <= 0) {
+            return 0;
+        }
+        return (int) wp_update_nav_menu_item($menu_id, 0, [
+            'menu-item-title'     => $label,
+            'menu-item-object-id' => $pid,
+            'menu-item-object'    => 'page',
+            'menu-item-type'      => 'post_type',
+            'menu-item-parent-id' => $parent_id,
+            'menu-item-status'    => 'publish',
+        ]);
+    };
+
+    $add_custom = static function (string $label, string $url, int $parent_id = 0, string $target = '') use ($menu_id): int {
+        return (int) wp_update_nav_menu_item($menu_id, 0, [
+            'menu-item-title'     => $label,
+            'menu-item-url'       => $url,
+            'menu-item-type'      => 'custom',
+            'menu-item-parent-id' => $parent_id,
+            'menu-item-target'    => $target,
+            'menu-item-status'    => 'publish',
+        ]);
+    };
+
+    $add_page('Home', $home_id);
+    $add_page('About', $about_id);
+    $add_page('Programs', $programs_id);
+
+    // Media Hub dropdown parent
+    $hub_id = $add_custom('Media Hub', home_url('/media/'));
+    $add_page('Media', $media_id, $hub_id);
+    $add_page('Gallery', $gallery_id, $hub_id);
+    $add_page('News', $news_id, $hub_id);
+    $add_custom('Language App', 'https://language.wakirike.org', $hub_id, '_blank');
+    $add_custom('Wàkìrìkè Radio', 'https://radio.wakirike.org/', $hub_id, '_blank');
+
+    $add_page('Advertise', $advertise_id);
+    $add_page('Tickets', $tickets_id);
+    $add_page('Reports', $reports_id);
+    $add_page('Contact', $contact_id);
+
+    $locations = get_theme_mod('nav_menu_locations', []);
+    if (!is_array($locations)) {
+        $locations = [];
+    }
+    $locations['primary'] = $menu_id;
+    set_theme_mod('nav_menu_locations', $locations);
+
+    return $menu_id;
 }
 
 /**
@@ -501,40 +564,18 @@ function wdc_run_one_click_setup(): array {
     update_option('page_on_front', $home_id);
     update_option('page_for_posts', $news_id);
 
-    $menu_name = 'Wakirike Primary Menu';
-    $menu_obj  = wp_get_nav_menu_object($menu_name);
-    if ($menu_obj) {
-        wp_delete_nav_menu($menu_obj->term_id);
-    }
-    $menu_id = (int) wp_create_nav_menu($menu_name);
-
-    $nav_items = [
-        ['Home',      $home_id],
-        ['About',     $about_id],
-        ['Programs',  $programs_id],
-        ['Media',     $media_id],
-        ['Gallery',   $gallery_id],
-        ['Advertise', $advertise_id],
-        ['Tickets',   $tickets_id],
-        ['Reports',   $reports_id],
-        ['News',      $news_id],
-        ['Contact',   $contact_id],
-    ];
-    foreach ($nav_items as [$label, $pid]) {
-        wp_update_nav_menu_item($menu_id, 0, [
-            'menu-item-title'     => $label,
-            'menu-item-object-id' => $pid,
-            'menu-item-object'    => 'page',
-            'menu-item-type'      => 'post_type',
-            'menu-item-status'    => 'publish',
-        ]);
-    }
-    $locations = get_theme_mod('nav_menu_locations', []);
-    if (!is_array($locations)) {
-        $locations = [];
-    }
-    $locations['primary'] = $menu_id;
-    set_theme_mod('nav_menu_locations', $locations);
+    $menu_id = wdc_build_primary_menu(
+        $home_id,
+        $about_id,
+        $programs_id,
+        $media_id,
+        $gallery_id,
+        $advertise_id,
+        $tickets_id,
+        $reports_id,
+        $news_id,
+        $contact_id
+    );
     flush_rewrite_rules();
 
     return [
@@ -562,20 +603,45 @@ function wdc_render_setup_page(): void {
     if (!current_user_can('manage_options')) {
         return;
     }
-    $done = false;
+    $done = '';
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_setup_nonce'])) {
         if (wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wdc_setup_nonce'])), 'wdc_run_setup')) {
             wdc_run_one_click_setup();
-            $done = true;
+            $done = 'All Wakirike pages, Homepage/News settings, and the Media Hub dropdown Primary Menu are now active.';
+        }
+    }
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_menu_only_nonce'])) {
+        if (wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wdc_menu_only_nonce'])), 'wdc_update_menu_only')) {
+            $id_of = static fn(string $slug): int => (int) (get_page_by_path($slug, OBJECT, 'page')->ID ?? 0);
+            wdc_build_primary_menu(
+                $id_of('home'),
+                $id_of('about'),
+                $id_of('programs'),
+                $id_of('media'),
+                $id_of('gallery'),
+                $id_of('advertise'),
+                $id_of('tickets'),
+                $id_of('reports'),
+                $id_of('news'),
+                $id_of('contact')
+            );
+            $done = 'Navigation menu updated with the Media Hub dropdown (Media, Gallery, News, Language App, Wàkìrìkè Radio)!';
         }
     }
     echo '<div class="wrap"><h1>Wakirike Modern — 1-Click Live Site Setup</h1>';
-    if ($done) {
-        echo '<div class="notice notice-success"><p><strong>Setup Complete!</strong> All Wakirike pages (Home, About, Programs, Media, Gallery, Advertise, Tickets, Reports, News, Donate, Contact), Homepage/News settings, and the clean Primary Navigation Menu are now active. <a href="' . esc_url(home_url('/')) . '" target="_blank">View Live Site &rarr;</a></p></div>';
+    if ($done !== '') {
+        echo '<div class="notice notice-success"><p><strong>Done!</strong> ' . esc_html($done) . ' <a href="' . esc_url(home_url('/')) . '" target="_blank">View Live Site &rarr;</a></p></div>';
     }
-    echo '<p>Click the button below to automatically create any missing Wakirike pages, set <strong>Home</strong> as your Homepage and <strong>News</strong> as your Posts page, and activate the clean single-row <strong>Wakirike Primary Menu</strong>. None of your existing posts or pages will be deleted.</p>';
+    echo '<h2>Update Header Menu Only (Recommended for Live Site)</h2>';
+    echo '<p>Updates your top navigation menu to group <strong>Media</strong>, <strong>Gallery</strong>, <strong>News</strong>, <strong>Language App</strong>, and <strong>Wàkìrìkè Radio</strong> under a <strong>Media Hub</strong> dropdown. Does not touch any posts or pages.</p>';
+    echo '<form method="post" style="margin-bottom:24px;">';
+    wp_nonce_field('wdc_update_menu_only', 'wdc_menu_only_nonce');
+    submit_button('Update Navigation Menu (Media Hub Dropdown)', 'primary');
+    echo '</form><hr>';
+    echo '<h2>Full Initial Setup</h2>';
+    echo '<p>Creates any missing Wakirike pages, sets <strong>Home</strong> as Homepage and <strong>News</strong> as Posts page, and activates the clean <strong>Wakirike Primary Menu</strong>.</p>';
     echo '<form method="post">';
     wp_nonce_field('wdc_run_setup', 'wdc_setup_nonce');
-    submit_button('Run 1-Click Wakirike Setup Now', 'primary');
+    submit_button('Run Full 1-Click Wakirike Setup', 'secondary');
     echo '</form></div>';
 }

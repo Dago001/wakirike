@@ -1654,3 +1654,159 @@ h1, h2, h3, h4, h5 {
   flex-wrap: wrap;
   gap: 0.65rem;
 }
+
+/* ==========================================================================
+   About Us Page — Redesigned Origin, Communities & Core Pillars
+   ========================================================================== */
+.about-cards-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.75rem;
+  align-items: stretch;
+}
+
+.about-feature-card {
+  background: var(--wdc-surface);
+  border: 1px solid var(--wdc-border);
+  border-top: 4px solid var(--wdc-indigo);
+  border-radius: var(--wdc-radius-md);
+  padding: 2rem 2rem 1.85rem;
+  box-shadow: var(--wdc-shadow-sm);
+  display: flex;
+  flex-direction: column;
+}
+
+.about-feature-card--emerald {
+  border-top-color: var(--wdc-emerald);
+}
+
+.about-feature-card h2 {
+  font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+  margin: 0.25rem 0 0.9rem;
+}
+
+.about-feature-card p {
+  color: var(--wdc-muted);
+  font-size: 0.98rem;
+  line-height: 1.7;
+  margin: 0 0 1.15rem;
+}
+
+.about-mission-box {
+  margin: 0.35rem 0 1.35rem;
+  padding: 1.15rem 1.35rem;
+  border-left: 4px solid var(--wdc-emerald);
+  background: var(--wdc-surface-alt);
+  border-radius: 0 var(--wdc-radius-sm) var(--wdc-radius-sm) 0;
+  font-family: var(--wdc-font-serif);
+  font-size: 1.08rem;
+  font-style: italic;
+  color: var(--wdc-indigo-deep);
+  line-height: 1.55;
+}
+
+.about-pill-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.about-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  background: rgba(36, 28, 89, 0.07);
+  color: var(--wdc-indigo);
+  border: 1px solid rgba(36, 28, 89, 0.14);
+}
+
+.about-pill--emerald {
+  background: rgba(0, 138, 64, 0.09);
+  color: var(--wdc-emerald-dark);
+  border-color: rgba(0, 138, 64, 0.22);
+}
+
+.about-pillars-wrap {
+  margin-top: 3rem;
+  padding-top: 2.75rem;
+  border-top: 1px solid var(--wdc-border);
+}
+
+.about-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.35rem;
+}
+
+.pillar-card {
+  background: var(--wdc-surface);
+  border: 1px solid var(--wdc-border);
+  border-radius: var(--wdc-radius-md);
+  padding: 1.6rem 1.45rem;
+  box-shadow: var(--wdc-shadow-sm);
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.pillar-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--wdc-shadow-md);
+  border-color: rgba(0, 138, 64, 0.4);
+}
+
+.pillar-num {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, var(--wdc-indigo), var(--wdc-plum));
+  color: #ffffff;
+  font-family: var(--wdc-font-sans);
+  font-weight: 800;
+  font-size: 0.88rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  letter-spacing: 0.04em;
+}
+
+.pillar-card:nth-child(even) .pillar-num {
+  background: linear-gradient(135deg, var(--wdc-emerald), var(--wdc-emerald-dark));
+}
+
+.pillar-card h3 {
+  font-size: 1.12rem;
+  margin-bottom: 0.55rem;
+  color: var(--wdc-indigo-deep);
+}
+
+.pillar-card p {
+  color: var(--wdc-muted);
+  font-size: 0.92rem;
+  line-height: 1.62;
+  margin: 0;
+}
+
+@media (max-width: 1024px) {
+  .about-pillars-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .about-cards-2,
+  .about-pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-feature-card {
+    padding: 1.5rem 1.35rem;
+  }
+}

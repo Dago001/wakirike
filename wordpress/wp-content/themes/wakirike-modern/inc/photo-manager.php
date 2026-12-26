@@ -87,6 +87,15 @@ function wdc_get_about_bios(): array {
 }
 
 /**
+ * Active About Us Community Leaders & Bios (Home & Diaspora).
+ *
+ * @return array<int, array<string, string>>
+ */
+function wdc_get_community_leaders_bios(): array {
+    return wdc_read_bios_option('wdc_community_leaders_bios');
+}
+
+/**
  * Active About Us Wakirike Digital Leaders & Bios.
  *
  * @return array<int, array<string, string>>
@@ -320,7 +329,33 @@ function wdc_render_photos_page(): void {
         }
     }
 
-    // 7. Handle Wakirike Digital Leaders & Bios Save
+    // 7. Handle Community Leaders & Bios (Home & Diaspora) Save
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_community_bios_nonce'])) {
+        if (wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wdc_community_bios_nonce'])), 'wdc_save_community_bios')) {
+            $c_names  = isset($_POST['cbio_name']) && is_array($_POST['cbio_name']) ? wp_unslash($_POST['cbio_name']) : [];
+            $c_roles  = isset($_POST['cbio_role']) && is_array($_POST['cbio_role']) ? wp_unslash($_POST['cbio_role']) : [];
+            $c_photos = isset($_POST['cbio_photo']) && is_array($_POST['cbio_photo']) ? wp_unslash($_POST['cbio_photo']) : [];
+            $c_texts  = isset($_POST['cbio_text']) && is_array($_POST['cbio_text']) ? wp_unslash($_POST['cbio_text']) : [];
+            $clean    = [];
+            foreach ($c_names as $i => $n) {
+                $name  = sanitize_text_field((string) $n);
+                $photo = esc_url_raw(trim((string) ($c_photos[$i] ?? '')));
+                if ($name !== '' || $photo !== '') {
+                    $clean[] = [
+                        'name'  => $name,
+                        'role'  => sanitize_text_field((string) ($c_roles[$i] ?? '')),
+                        'photo' => $photo,
+                        'bio'   => sanitize_textarea_field((string) ($c_texts[$i] ?? '')),
+                    ];
+                }
+            }
+            update_option('wdc_community_leaders_bios', $clean);
+            do_action('litespeed_purge_all');
+            $notice = 'Community Leaders & Bios (Home & Diaspora) saved and cache cleared!';
+        }
+    }
+
+    // 8. Handle Wakirike Digital Leaders & Bios Save
     if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_digital_bios_nonce'])) {
         if (wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wdc_digital_bios_nonce'])), 'wdc_save_digital_bios')) {
             $d_names  = isset($_POST['dbio_name']) && is_array($_POST['dbio_name']) ? wp_unslash($_POST['dbio_name']) : [];
@@ -350,8 +385,9 @@ function wdc_render_photos_page(): void {
     $home_about_img = wdc_get_home_about_image();
     $programs      = wdc_get_programs();
     $ad_cfg        = wdc_get_ad_popup_config();
-    $about_bios    = wdc_get_about_bios();
-    $digital_bios  = wdc_get_digital_leaders_bios();
+    $about_bios     = wdc_get_about_bios();
+    $community_bios = wdc_get_community_leaders_bios();
+    $digital_bios   = wdc_get_digital_leaders_bios();
     $custom_photos = get_option('wdc_custom_gallery_items', []);
     if (!is_array($custom_photos)) {
         $custom_photos = [];
@@ -605,9 +641,46 @@ function wdc_render_photos_page(): void {
         </form>
       </div>
 
-      <!-- SECTION 6: WAKIRIKE DIGITAL LEADERS & BIOS -->
+      <!-- SECTION 6: COMMUNITY LEADERS & BIOS (HOME & DIASPORA) -->
       <div class="wdc-admin-card">
-        <h2>6. About Us — Wakirike Digital Leaders &amp; Bios</h2>
+        <h2>6. About Us — Community Leaders &amp; Bios (Home &amp; Diaspora)</h2>
+        <p class="description">Appears directly between <strong>Coalition Leadership &amp; Bios</strong> and <strong>Wakirike Digital Leaders &amp; Bios</strong>. Use <strong>↑ / ↓</strong> or <strong>☰ Drag</strong> to reorder, then click <strong>Save Community Leaders Bios</strong>.</p>
+        <form method="post">
+          <?php wp_nonce_field('wdc_save_community_bios', 'wdc_community_bios_nonce'); ?>
+          <div id="wdc-community-bio-rows">
+            <?php foreach ($community_bios as $person) : ?>
+              <div class="wdc-admin-row" data-slide-row>
+                <img class="wdc-admin-thumb" style="height:115px; object-position:top;" src="<?php echo esc_url($person['photo']); ?>" alt="" data-preview>
+                <div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px;">
+                    <input type="text" name="cbio_name[]" value="<?php echo esc_attr($person['name']); ?>" placeholder="Full Name">
+                    <input type="text" name="cbio_role[]" value="<?php echo esc_attr($person['role']); ?>" placeholder="Title / Community / Diaspora Chapter">
+                  </div>
+                  <input type="url" name="cbio_photo[]" value="<?php echo esc_url($person['photo']); ?>" style="width:100%; margin-bottom:6px;" placeholder="Portrait Photo URL" data-url-input>
+                  <textarea name="cbio_text[]" rows="3" style="width:100%;" placeholder="Short biography..."><?php echo esc_textarea($person['bio']); ?></textarea>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px; min-width:110px;">
+                  <span class="wdc-drag-handle" title="Drag to reorder">&#9776; Drag</span>
+                  <div class="wdc-move-group">
+                    <button type="button" class="button wdc-move-up" title="Move Up">&uarr;</button>
+                    <button type="button" class="button wdc-move-down" title="Move Down">&darr;</button>
+                  </div>
+                  <button type="button" class="button wdc-pick-media">Choose Photo</button>
+                  <button type="button" class="button button-link-delete wdc-remove-row">Remove</button>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+          <p style="margin-top:14px;">
+            <button type="button" class="button" id="wdc-add-community-bio">+ Add Community Leader / Bio</button>
+            <button type="submit" class="button button-primary" style="margin-left:8px;">Save Community Leaders Bios</button>
+          </p>
+        </form>
+      </div>
+
+      <!-- SECTION 7: WAKIRIKE DIGITAL LEADERS & BIOS -->
+      <div class="wdc-admin-card">
+        <h2>7. About Us — Wakirike Digital Leaders &amp; Bios</h2>
         <p class="description">Add leaders driving Wakirike Digital (Online Radio, Language App &amp; Website). Use <strong>↑ / ↓</strong> buttons or drag <strong>☰ Drag</strong> to reorder, then click <strong>Save Digital Leaders Bios</strong>.</p>
         <form method="post">
           <?php wp_nonce_field('wdc_save_digital_bios', 'wdc_digital_bios_nonce'); ?>
@@ -689,7 +762,7 @@ function wdc_render_photos_page(): void {
       bindPickers(document);
 
       if ($.fn.sortable) {
-        $('#wdc-bio-rows, #wdc-digital-bio-rows, #wdc-hero-rows').sortable({
+        $('#wdc-bio-rows, #wdc-community-bio-rows, #wdc-digital-bio-rows, #wdc-hero-rows').sortable({
           items: '[data-slide-row]',
           handle: '.wdc-drag-handle',
           axis: 'y',
@@ -743,6 +816,32 @@ function wdc_render_photos_page(): void {
         '</div>';
         var $el = $(html);
         $('#wdc-bio-rows').append($el);
+        bindPickers($el);
+      });
+
+      $('#wdc-add-community-bio').on('click', function () {
+        var html = '<div class="wdc-admin-row" data-slide-row>' +
+          '<img class="wdc-admin-thumb" style="height:115px; object-position:top;" src="" alt="" data-preview>' +
+          '<div>' +
+            '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px;">' +
+              '<input type="text" name="cbio_name[]" value="" placeholder="Full Name">' +
+              '<input type="text" name="cbio_role[]" value="" placeholder="Title / Community / Diaspora Chapter">' +
+            '</div>' +
+            '<input type="url" name="cbio_photo[]" value="" style="width:100%; margin-bottom:6px;" placeholder="Click Choose Photo ->" data-url-input>' +
+            '<textarea name="cbio_text[]" rows="3" style="width:100%;" placeholder="Write biography here..."></textarea>' +
+          '</div>' +
+          '<div style="display:flex; flex-direction:column; gap:6px; min-width:110px;">' +
+            '<span class="wdc-drag-handle" title="Drag to reorder">&#9776; Drag</span>' +
+            '<div class="wdc-move-group">' +
+              '<button type="button" class="button wdc-move-up" title="Move Up">&uarr;</button>' +
+              '<button type="button" class="button wdc-move-down" title="Move Down">&darr;</button>' +
+            '</div>' +
+            '<button type="button" class="button wdc-pick-media">Choose Photo</button>' +
+            '<button type="button" class="button button-link-delete wdc-remove-row">Remove</button>' +
+          '</div>' +
+        '</div>';
+        var $el = $(html);
+        $('#wdc-community-bio-rows').append($el);
         bindPickers($el);
       });
 

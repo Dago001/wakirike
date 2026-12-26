@@ -620,7 +620,7 @@ function wdc_render_setup_page(): void {
             $id_of = static fn(string $slug): int => (int) (get_page_by_path($slug, OBJECT, 'page')->ID ?? 0);
             wdc_build_primary_menu(
                 $id_of('home'),
-                $id_of('about'),
+                $id_of('about') ?: $id_of('about-us'),
                 $id_of('programs'),
                 $id_of('media'),
                 $id_of('gallery'),
@@ -630,7 +630,8 @@ function wdc_render_setup_page(): void {
                 $id_of('news'),
                 $id_of('contact')
             );
-            $done = 'Navigation menu updated with the Media Hub dropdown (Media, Gallery, News, Language App, Wàkìrìkè Radio)!';
+            do_action('litespeed_purge_all');
+            $done = 'Navigation menu updated with the Media Hub dropdown (Media, Gallery, News, Language App, Wàkìrìkè Radio) and cache cleared!';
         }
     }
     echo '<div class="wrap"><h1>Wakirike Modern — 1-Click Live Site Setup</h1>';

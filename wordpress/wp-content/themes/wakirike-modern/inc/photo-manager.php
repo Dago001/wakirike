@@ -171,7 +171,8 @@ function wdc_render_photos_page(): void {
                 }
             }
             update_option('wdc_hero_slides', $clean);
-            $notice = 'Hero background slides updated! (Remember to Purge LiteSpeed Cache if enabled.)';
+            do_action('litespeed_purge_all');
+            $notice = 'Hero background slides saved and cache cleared!';
         }
     }
 
@@ -192,7 +193,8 @@ function wdc_render_photos_page(): void {
                 ];
             }
             update_option('wdc_custom_programs', $clean);
-            $notice = 'Flagship Community Program photos and details updated!';
+            do_action('litespeed_purge_all');
+            $notice = 'Flagship Community Program photos and details saved and cache cleared!';
         }
     }
 
@@ -257,7 +259,8 @@ function wdc_render_photos_page(): void {
                 'frequency'   => $freq,
             ];
             update_option('wdc_ad_popup_config', $ad_cfg);
-            $notice = 'Popup Advertisement settings saved! (Purge LiteSpeed Cache to see it live immediately.)';
+            do_action('litespeed_purge_all');
+            $notice = 'Popup Advertisement settings saved and cache cleared!';
         }
     }
 
@@ -282,7 +285,8 @@ function wdc_render_photos_page(): void {
                 }
             }
             update_option('wdc_about_bios', $clean);
-            $notice = 'About Us Leadership & Bios saved! (Purge LiteSpeed Cache to view on /about/.)';
+            do_action('litespeed_purge_all');
+            $notice = 'About Us Leadership & Bios saved and cache cleared! Open your About Us page to view.';
         }
     }
 

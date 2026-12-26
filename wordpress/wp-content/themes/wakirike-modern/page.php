@@ -22,7 +22,7 @@ get_header();
 
   <section class="section">
     <div class="container">
-      <?php if (is_page('about')) : ?>
+      <?php if (is_page(['about', 'about-us'])) : ?>
         <div class="about-grid" style="margin-bottom:2.5rem; align-items:start;">
           <div class="prose">
             <?php the_content(); ?>

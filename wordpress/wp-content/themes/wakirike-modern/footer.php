@@ -48,6 +48,7 @@ $wdc_employment_url = get_theme_mod('wdc_employment_url', 'https://docs.google.c
           <li><a href="<?php echo esc_url(home_url('/gallery/')); ?>">Photo Gallery</a></li>
           <li><a href="<?php echo esc_url(home_url('/news/')); ?>">News &amp; Events</a></li>
           <li><a href="https://language.wakirike.org" target="_blank" rel="noopener noreferrer">Language App &rarr;</a></li>
+          <li><a href="https://radio.wakirike.org/" target="_blank" rel="noopener noreferrer">Wàkìrìkè Radio &rarr;</a></li>
         </ul>
       </div>
 
@@ -137,6 +138,49 @@ if ($popup_enabled) :
       <span>Updates</span>
       <span class="wdc-popup-dot" aria-hidden="true"></span>
     </button>
+<?php endif; ?>
+
+<?php
+$ad_cfg = function_exists('wdc_get_ad_popup_config') ? wdc_get_ad_popup_config() : [];
+if (!empty($ad_cfg['enabled'])) :
+    ?>
+    <div
+      class="wdc-ad-modal"
+      data-wdc-ad-modal
+      data-ad-campaign="<?php echo esc_attr((string) $ad_cfg['campaign_id']); ?>"
+      data-ad-delay="<?php echo esc_attr((string) $ad_cfg['delay']); ?>"
+      data-ad-freq="<?php echo esc_attr((string) $ad_cfg['frequency']); ?>"
+      role="dialog"
+      aria-modal="true"
+      aria-label="<?php echo esc_attr((string) $ad_cfg['title']); ?>"
+      aria-hidden="true"
+    >
+      <div class="wdc-ad-card">
+        <button class="wdc-ad-close" type="button" data-ad-close aria-label="Close advertisement">&times;</button>
+        <?php if (!empty($ad_cfg['image'])) : ?>
+          <div class="wdc-ad-media">
+            <img src="<?php echo esc_url((string) $ad_cfg['image']); ?>" alt="<?php echo esc_attr((string) $ad_cfg['title']); ?>">
+          </div>
+        <?php endif; ?>
+        <div class="wdc-ad-content">
+          <?php if (!empty($ad_cfg['badge'])) : ?>
+            <span class="wdc-ad-badge"><?php echo esc_html((string) $ad_cfg['badge']); ?></span>
+          <?php endif; ?>
+          <h3><?php echo esc_html((string) $ad_cfg['title']); ?></h3>
+          <?php if (!empty($ad_cfg['message'])) : ?>
+            <p><?php echo esc_html((string) $ad_cfg['message']); ?></p>
+          <?php endif; ?>
+          <div class="wdc-ad-actions">
+            <?php if (!empty($ad_cfg['cta_label']) && !empty($ad_cfg['cta_url'])) : ?>
+              <a class="btn btn-primary" href="<?php echo esc_url((string) $ad_cfg['cta_url']); ?>" <?php echo str_starts_with((string) $ad_cfg['cta_url'], 'http') ? 'target="_blank" rel="noopener noreferrer"' : ''; ?>>
+                <?php echo esc_html((string) $ad_cfg['cta_label']); ?> &rarr;
+              </a>
+            <?php endif; ?>
+            <button class="btn btn-outline" type="button" data-ad-close>Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
 <?php endif; ?>
 
 <?php wp_footer(); ?>

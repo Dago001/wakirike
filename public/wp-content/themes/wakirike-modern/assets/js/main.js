@@ -175,4 +175,53 @@
       }
     });
   }
+
+  // Professional Popup Advertisement Modal
+  const adModal = document.querySelector('[data-wdc-ad-modal]');
+  if (adModal) {
+    const campaign = adModal.getAttribute('data-ad-campaign') || 'wdc-ad-1';
+    const delaySec = parseInt(adModal.getAttribute('data-ad-delay') || '3', 10);
+    const freq = adModal.getAttribute('data-ad-freq') || 'session';
+    const key = 'wdc_ad_seen_' + campaign;
+
+    const alreadySeen = function () {
+      try {
+        if (freq === 'session') return sessionStorage.getItem(key) === '1';
+        if (freq === 'campaign') return localStorage.getItem(key) === '1';
+      } catch (e) {}
+      return false;
+    };
+
+    const markSeen = function () {
+      try {
+        if (freq === 'session') sessionStorage.setItem(key, '1');
+        if (freq === 'campaign') localStorage.setItem(key, '1');
+      } catch (e) {}
+    };
+
+    const closeAd = function () {
+      adModal.classList.remove('is-open');
+      adModal.setAttribute('aria-hidden', 'true');
+      markSeen();
+    };
+
+    if (!alreadySeen()) {
+      window.setTimeout(function () {
+        adModal.classList.add('is-open');
+        adModal.setAttribute('aria-hidden', 'false');
+      }, Math.max(0, delaySec) * 1000);
+    }
+
+    adModal.querySelectorAll('[data-ad-close]').forEach(function (btn) {
+      btn.addEventListener('click', closeAd);
+    });
+    adModal.addEventListener('click', function (e) {
+      if (e.target === adModal) closeAd();
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && adModal.classList.contains('is-open')) {
+        closeAd();
+      }
+    });
+  }
 })();

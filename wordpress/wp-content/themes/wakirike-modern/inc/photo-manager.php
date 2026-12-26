@@ -70,6 +70,31 @@ function wdc_gallery_categories(): array {
 }
 
 /**
+ * Active Popup Advertisement configuration.
+ *
+ * @return array<string, mixed>
+ */
+function wdc_get_ad_popup_config(): array {
+    $defaults = [
+        'enabled'     => false,
+        'campaign_id' => 'wdc-ad-2026-1',
+        'badge'       => 'Featured Announcement',
+        'title'       => 'Advertise With Wakirike Development Coalition',
+        'message'     => 'Promote your brand, event, or community initiative across wakirike.org, Wàkìrìkè Sè Radio, and our global diaspora network.',
+        'image'       => wdc_asset('images/hero-unity-concert.jpg'),
+        'cta_label'   => 'View Advert Packages',
+        'cta_url'     => home_url('/advertise/'),
+        'delay'       => 3,
+        'frequency'   => 'session',
+    ];
+    $saved = get_option('wdc_ad_popup_config', []);
+    if (!is_array($saved)) {
+        return $defaults;
+    }
+    return array_merge($defaults, $saved);
+}
+
+/**
  * Register top-level "Wakirike Photos" menu in WordPress Admin Sidebar.
  */
 function wdc_register_photos_menu(): void {
@@ -187,8 +212,34 @@ function wdc_render_photos_page(): void {
         }
     }
 
+    // 5. Handle Popup Advertisement Save
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_ad_nonce'])) {
+        if (wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wdc_ad_nonce'])), 'wdc_save_ad_popup')) {
+            $freq = sanitize_key((string) wp_unslash($_POST['ad_frequency'] ?? 'session'));
+            if (!in_array($freq, ['session', 'campaign', 'always'], true)) {
+                $freq = 'session';
+            }
+            $delay = max(0, min(30, (int) ($_POST['ad_delay'] ?? 3)));
+            $ad_cfg = [
+                'enabled'     => !empty($_POST['ad_enabled']),
+                'campaign_id' => sanitize_text_field((string) wp_unslash($_POST['ad_campaign_id'] ?? 'wdc-ad-2026-1')),
+                'badge'       => sanitize_text_field((string) wp_unslash($_POST['ad_badge'] ?? 'Featured Announcement')),
+                'title'       => sanitize_text_field((string) wp_unslash($_POST['ad_title'] ?? '')),
+                'message'     => sanitize_textarea_field((string) wp_unslash($_POST['ad_message'] ?? '')),
+                'image'       => esc_url_raw((string) wp_unslash($_POST['ad_image'] ?? '')),
+                'cta_label'   => sanitize_text_field((string) wp_unslash($_POST['ad_cta_label'] ?? '')),
+                'cta_url'     => esc_url_raw((string) wp_unslash($_POST['ad_cta_url'] ?? '')),
+                'delay'       => $delay,
+                'frequency'   => $freq,
+            ];
+            update_option('wdc_ad_popup_config', $ad_cfg);
+            $notice = 'Popup Advertisement settings saved! (Purge LiteSpeed Cache to see it live immediately.)';
+        }
+    }
+
     $hero_slides   = wdc_get_hero_slides();
     $programs      = wdc_get_programs();
+    $ad_cfg        = wdc_get_ad_popup_config();
     $custom_photos = get_option('wdc_custom_gallery_items', []);
     if (!is_array($custom_photos)) {
         $custom_photos = [];
@@ -319,6 +370,74 @@ function wdc_render_photos_page(): void {
             <?php endforeach; ?>
           </div>
         <?php endif; ?>
+      </div>
+
+      <!-- SECTION 4: PROFESSIONAL POPUP ADVERTISEMENT MANAGER -->
+      <div class="wdc-admin-card">
+        <h2>4. Popup Advertisement Banner (Center-Screen Modal)</h2>
+        <p class="description">Display a professional full-flyer popup advertisement to visitors (great for sponsor banners, event flyers, or coalition campaigns). Upload any flyer image from your Media Library.</p>
+        <form method="post">
+          <?php wp_nonce_field('wdc_save_ad_popup', 'wdc_ad_nonce'); ?>
+          <p style="margin-bottom:14px;">
+            <label style="font-weight:700; font-size:14px;">
+              <input type="checkbox" name="ad_enabled" value="1" <?php checked(!empty($ad_cfg['enabled'])); ?>>
+              Enable Popup Advertisement on Website
+            </label>
+          </p>
+
+          <div class="wdc-admin-row" style="border-bottom:none;">
+            <img class="wdc-admin-thumb" style="height:120px;" src="<?php echo esc_url((string) $ad_cfg['image']); ?>" alt="" data-preview>
+            <div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                <div>
+                  <label style="display:block; font-weight:600; margin-bottom:3px;">Badge Label</label>
+                  <input type="text" name="ad_badge" value="<?php echo esc_attr((string) $ad_cfg['badge']); ?>" style="width:100%;" placeholder="e.g. Sponsored / Special Event">
+                </div>
+                <div>
+                  <label style="display:block; font-weight:600; margin-bottom:3px;">Campaign ID (change to re-show)</label>
+                  <input type="text" name="ad_campaign_id" value="<?php echo esc_attr((string) $ad_cfg['campaign_id']); ?>" style="width:100%;">
+                </div>
+              </div>
+              <label style="display:block; font-weight:600; margin-bottom:3px;">Advert Headline</label>
+              <input type="text" name="ad_title" value="<?php echo esc_attr((string) $ad_cfg['title']); ?>" style="width:100%; margin-bottom:8px;">
+              <label style="display:block; font-weight:600; margin-bottom:3px;">Advert Flyer / Banner Image URL</label>
+              <input type="url" name="ad_image" value="<?php echo esc_url((string) $ad_cfg['image']); ?>" style="width:100%; margin-bottom:8px;" data-url-input>
+              <label style="display:block; font-weight:600; margin-bottom:3px;">Short Message</label>
+              <textarea name="ad_message" rows="2" style="width:100%; margin-bottom:8px;"><?php echo esc_textarea((string) $ad_cfg['message']); ?></textarea>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:8px;">
+                <div>
+                  <label style="display:block; font-weight:600; margin-bottom:3px;">Button Text</label>
+                  <input type="text" name="ad_cta_label" value="<?php echo esc_attr((string) $ad_cfg['cta_label']); ?>" style="width:100%;">
+                </div>
+                <div>
+                  <label style="display:block; font-weight:600; margin-bottom:3px;">Button Link URL</label>
+                  <input type="url" name="ad_cta_url" value="<?php echo esc_url((string) $ad_cfg['cta_url']); ?>" style="width:100%;">
+                </div>
+              </div>
+              <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+                <div>
+                  <label style="display:block; font-weight:600; margin-bottom:3px;">Show Delay (seconds)</label>
+                  <input type="number" min="0" max="30" name="ad_delay" value="<?php echo esc_attr((string) $ad_cfg['delay']); ?>" style="width:100%;">
+                </div>
+                <div>
+                  <label style="display:block; font-weight:600; margin-bottom:3px;">Display Frequency</label>
+                  <select name="ad_frequency" style="width:100%;">
+                    <option value="session" <?php selected($ad_cfg['frequency'], 'session'); ?>>Once per browser session (Recommended)</option>
+                    <option value="campaign" <?php selected($ad_cfg['frequency'], 'campaign'); ?>>Once per visitor until Campaign ID changes</option>
+                    <option value="always" <?php selected($ad_cfg['frequency'], 'always'); ?>>Every page load</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <div>
+              <button type="button" class="button wdc-pick-media">Upload / Choose Flyer</button>
+            </div>
+          </div>
+
+          <p style="margin-top:12px;">
+            <button type="submit" class="button button-primary">Save Popup Advertisement</button>
+          </p>
+        </form>
       </div>
     </div>
 

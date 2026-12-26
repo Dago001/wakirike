@@ -70,6 +70,14 @@ function wdc_gallery_categories(): array {
 }
 
 /**
+ * Active Homepage "Who We Are" featured photo.
+ */
+function wdc_get_home_about_image(): string {
+    $saved = esc_url_raw((string) get_option('wdc_home_about_image', ''));
+    return $saved !== '' ? $saved : wdc_asset('images/about-secretariat.jpg');
+}
+
+/**
  * Active About Us Leadership / Team Bios.
  *
  * @return array<int, array<string, string>>
@@ -190,8 +198,11 @@ function wdc_render_photos_page(): void {
                 }
             }
             update_option('wdc_hero_slides', $clean);
+            if (isset($_POST['home_about_img'])) {
+                update_option('wdc_home_about_image', esc_url_raw(trim((string) wp_unslash($_POST['home_about_img']))));
+            }
             do_action('litespeed_purge_all');
-            $notice = 'Hero background slides saved and cache cleared!';
+            $notice = 'Homepage Hero slides & Who We Are photo saved and cache cleared!';
         }
     }
 
@@ -336,6 +347,7 @@ function wdc_render_photos_page(): void {
     }
 
     $hero_slides   = wdc_get_hero_slides();
+    $home_about_img = wdc_get_home_about_image();
     $programs      = wdc_get_programs();
     $ad_cfg        = wdc_get_ad_popup_config();
     $about_bios    = wdc_get_about_bios();
@@ -389,9 +401,22 @@ function wdc_render_photos_page(): void {
               </div>
             <?php endforeach; ?>
           </div>
+          <hr style="margin:18px 0;">
+          <h3 style="margin:0 0 6px;">Homepage &ldquo;Who We Are&rdquo; Photo</h3>
+          <p class="description">The featured photo next to &ldquo;A Global Coalition Rooted in Wakirike Heritage&rdquo; on the homepage.</p>
+          <div class="wdc-admin-row" style="border-bottom:none;">
+            <img class="wdc-admin-thumb" src="<?php echo esc_url($home_about_img); ?>" alt="" data-preview>
+            <div>
+              <input type="url" name="home_about_img" value="<?php echo esc_url($home_about_img); ?>" class="regular-text" style="width:100%;" placeholder="Click Choose Photo ->" data-url-input>
+            </div>
+            <div>
+              <button type="button" class="button wdc-pick-media">Choose Photo</button>
+            </div>
+          </div>
+
           <p style="margin-top:14px;">
             <button type="button" class="button" id="wdc-add-hero-slide">+ Add Another Hero Slide</button>
-            <button type="submit" class="button button-primary" style="margin-left:8px;">Save Hero Slides</button>
+            <button type="submit" class="button button-primary" style="margin-left:8px;">Save Hero &amp; Who We Are Photos</button>
           </p>
         </form>
       </div>

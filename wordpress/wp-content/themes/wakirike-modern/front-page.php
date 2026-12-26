@@ -108,7 +108,7 @@ $hero_slides = wdc_get_hero_slides();
 <section class="section">
   <div class="container about-grid">
     <div class="about-image-wrap">
-      <img src="<?php echo wdc_asset('images/about-secretariat.jpg'); ?>" alt="Wakirike Development Coalition Secretariat Handover">
+      <img src="<?php echo esc_url(function_exists('wdc_get_home_about_image') ? wdc_get_home_about_image() : wdc_asset('images/about-secretariat.jpg')); ?>" alt="Wakirike Development Coalition">
     </div>
     <div>
       <span class="eyebrow">Who We Are</span>

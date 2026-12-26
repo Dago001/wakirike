@@ -83,7 +83,7 @@ $wdc_employment_url = get_theme_mod('wdc_employment_url', 'https://docs.google.c
 
     <div class="footer-bottom">
       <span>&copy; <?php echo esc_html((string) date('Y')); ?> Wakirike Development Coalition. All rights reserved.</span>
-      <span>Serving Okrika, Ogu/Bolo, Port Harcourt &amp; the Global Wakirike Diaspora.</span>
+      <span>Developed by <a href="https://giftdagogo-dev.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:#8bf5b8; font-weight:600;">Gift Dagogo</a></span>
     </div>
   </div>
 </footer>

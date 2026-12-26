@@ -450,7 +450,6 @@ function wdc_fallback_menu(): void {
     echo '<li><a href="https://radio.wakirike.org/" target="_blank" rel="noopener noreferrer">Wàkìrìkè Radio &rarr;</a></li>';
     echo '</ul></li>';
     echo '<li><a href="' . esc_url(home_url('/advertise/')) . '">Advertise</a></li>';
-    echo '<li><a href="' . esc_url(home_url('/tickets/')) . '">Tickets</a></li>';
     echo '<li><a href="' . esc_url(home_url('/reports/')) . '">Reports</a></li>';
     echo '<li><a href="' . esc_url(home_url('/contact/')) . '">Contact</a></li>';
     echo '</ul>';
@@ -505,7 +504,7 @@ function wdc_build_primary_menu(int $home_id, int $about_id, int $programs_id, i
     $add_custom('Wàkìrìkè Radio', 'https://radio.wakirike.org/', $hub_id, '_blank');
 
     $add_page('Advertise', $advertise_id);
-    $add_page('Tickets', $tickets_id);
+    // Tickets hidden for now — re-enable when next event launches
     $add_page('Reports', $reports_id);
     $add_page('Contact', $contact_id);
 

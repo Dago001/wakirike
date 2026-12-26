@@ -57,7 +57,6 @@ $wdc_employment_url = get_theme_mod('wdc_employment_url', 'https://docs.google.c
         <ul class="footer-links">
           <li><a href="<?php echo esc_url(home_url('/donate/')); ?>">Donate to WDC</a></li>
           <li><a href="<?php echo esc_url(home_url('/advertise/')); ?>">Advertise &amp; Sponsor</a></li>
-          <li><a href="<?php echo esc_url(home_url('/tickets/')); ?>">Unity Concert Tickets</a></li>
           <li><a href="<?php echo esc_url(home_url('/become-a-member/')); ?>">Become a Member</a></li>
           <li><a href="<?php echo esc_url(home_url('/employment-database/')); ?>">Employment Database</a></li>
           <li><a href="<?php echo esc_url(home_url('/reports/')); ?>">Annual Reports (PDFs)</a></li>

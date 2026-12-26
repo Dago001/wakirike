@@ -241,6 +241,39 @@ add_action('admin_head', 'wdc_output_favicon_links', 5);
 add_action('login_head', 'wdc_output_favicon_links', 5);
 
 /**
+ * Image Performance & Automatic Web Optimization.
+ * Caps huge uploads at 1600px and serves lightweight thumbnails for cards.
+ */
+add_filter('big_image_size_threshold', static fn(): int => 1600);
+add_filter('jpeg_quality', static fn(): int => 82);
+add_filter('wp_editor_set_quality', static fn(): int => 82);
+
+/**
+ * Resolve a full-size Media Library URL to a faster WordPress thumbnail size
+ * (e.g. medium_large 768px) when available, dramatically speeding up card grids.
+ */
+function wdc_fast_image_url(string $url, string $size = 'medium_large'): string {
+    if ($url === '') {
+        return '';
+    }
+    static $cache = [];
+    $key = $size . '|' . $url;
+    if (isset($cache[$key])) {
+        return $cache[$key];
+    }
+    $att_id = attachment_url_to_postid($url);
+    if ($att_id > 0) {
+        $sized = wp_get_attachment_image_url($att_id, $size);
+        if ($sized) {
+            $cache[$key] = $sized;
+            return $sized;
+        }
+    }
+    $cache[$key] = $url;
+    return $url;
+}
+
+/**
  * Helper: theme asset URI.
  */
 function wdc_asset(string $path): string {

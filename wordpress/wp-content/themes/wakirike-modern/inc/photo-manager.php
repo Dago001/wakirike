@@ -656,9 +656,14 @@ function wdc_render_photos_page(): void {
           });
           frame.on('select', function () {
             var att = frame.state().get('selection').first().toJSON();
-            if (att && att.url) {
-              $row.find('[data-url-input]').val(att.url);
-              $row.find('[data-preview]').attr('src', att.url);
+            if (att) {
+              var pickedUrl = (att.sizes && att.sizes.large && att.sizes.large.url)
+                ? att.sizes.large.url
+                : (att.sizes && att.sizes.medium_large && att.sizes.medium_large.url ? att.sizes.medium_large.url : att.url);
+              if (pickedUrl) {
+                $row.find('[data-url-input]').val(pickedUrl);
+                $row.find('[data-preview]').attr('src', pickedUrl);
+              }
             }
           });
           frame.open();

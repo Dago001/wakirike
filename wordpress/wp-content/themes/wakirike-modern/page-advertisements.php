@@ -38,6 +38,7 @@ if ($adverts_q->have_posts()) {
         $items[] = [
             'title'    => get_the_title(),
             'content'  => wp_strip_all_tags(get_the_content()),
+            'thumb'    => has_post_thumbnail($id) ? (string) (get_the_post_thumbnail_url($id, 'medium_large') ?: get_the_post_thumbnail_url($id, 'large')) : '',
             'image'    => has_post_thumbnail($id) ? (string) get_the_post_thumbnail_url($id, 'large') : '',
             'type'     => $type,
             'label'    => $type_labels[$type],
@@ -75,11 +76,18 @@ if ($adverts_q->have_posts()) {
       </div>
 
       <div class="card-grid-3">
-        <?php foreach ($items as $ad) : ?>
+        <?php foreach ($items as $idx => $ad) : ?>
           <article class="card" data-filter-item data-cat="<?php echo esc_attr($ad['type']); ?>">
             <?php if ($ad['image'] !== '') : ?>
               <div class="card-media" data-gallery-item data-src="<?php echo esc_url($ad['image']); ?>" data-caption="<?php echo esc_attr($ad['title']); ?>" style="background:#100b2c; aspect-ratio:4/3; cursor:pointer;" title="Click flyer to enlarge">
-                <img src="<?php echo esc_url($ad['image']); ?>" alt="<?php echo esc_attr($ad['title']); ?>" style="object-fit:contain;" loading="lazy">
+                <img
+                  src="<?php echo esc_url($ad['thumb']); ?>"
+                  alt="<?php echo esc_attr($ad['title']); ?>"
+                  style="object-fit:contain;"
+                  decoding="async"
+                  loading="<?php echo $idx < 3 ? 'eager' : 'lazy'; ?>"
+                  <?php echo $idx < 3 ? 'fetchpriority="high"' : ''; ?>
+                >
                 <span class="card-tag"><?php echo esc_html($ad['featured'] ? '★ ' . $ad['label'] : $ad['label']); ?></span>
               </div>
             <?php endif; ?>

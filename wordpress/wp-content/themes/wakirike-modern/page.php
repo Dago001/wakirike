@@ -38,11 +38,11 @@ get_header();
                 <p>Meet the trustees, executives, and community leaders driving Wakirike Development Coalition forward.</p>
               </div>
               <div class="card-grid-3">
-                <?php foreach ($about_bios as $person) : ?>
+                <?php foreach ($about_bios as $idx => $person) : ?>
                   <article class="card">
                     <?php if (!empty($person['photo'])) : ?>
                       <div class="card-media" style="aspect-ratio:4/3;">
-                        <img src="<?php echo esc_url($person['photo']); ?>" alt="<?php echo esc_attr($person['name']); ?>" style="object-position:top center;" loading="lazy">
+                        <img src="<?php echo esc_url(wdc_fast_image_url($person['photo'], 'medium_large')); ?>" alt="<?php echo esc_attr($person['name']); ?>" style="object-position:top center;" decoding="async" loading="<?php echo $idx < 3 ? 'eager' : 'lazy'; ?>">
                         <?php if (!empty($person['role'])) : ?>
                           <span class="card-tag"><?php echo esc_html($person['role']); ?></span>
                         <?php endif; ?>
@@ -76,7 +76,7 @@ get_header();
                   <article class="card">
                     <?php if (!empty($person['photo'])) : ?>
                       <div class="card-media" style="aspect-ratio:4/3;">
-                        <img src="<?php echo esc_url($person['photo']); ?>" alt="<?php echo esc_attr($person['name']); ?>" style="object-position:top center;" loading="lazy">
+                        <img src="<?php echo esc_url(wdc_fast_image_url($person['photo'], 'medium_large')); ?>" alt="<?php echo esc_attr($person['name']); ?>" style="object-position:top center;" decoding="async" loading="lazy">
                         <?php if (!empty($person['role'])) : ?>
                           <span class="card-tag"><?php echo esc_html($person['role']); ?></span>
                         <?php endif; ?>

@@ -16,6 +16,7 @@ define('WDC_THEME_VERSION', '1.2.0');
 require_once get_template_directory() . '/inc/photo-manager.php';
 require_once get_template_directory() . '/inc/employment-db.php';
 require_once get_template_directory() . '/inc/members-db.php';
+require_once get_template_directory() . '/inc/adverts-events.php';
 
 /**
  * Theme setup.
@@ -449,7 +450,11 @@ function wdc_fallback_menu(): void {
     echo '<li><a href="https://language.wakirike.org" target="_blank" rel="noopener noreferrer">Language App &rarr;</a></li>';
     echo '<li><a href="https://radio.wakirike.org/" target="_blank" rel="noopener noreferrer">Wàkìrìkè Radio &rarr;</a></li>';
     echo '</ul></li>';
-    echo '<li><a href="' . esc_url(home_url('/advertise/')) . '">Advertise</a></li>';
+    echo '<li class="menu-item-has-children"><a href="' . esc_url(home_url('/advertisements/')) . '">Advertise</a>';
+    echo '<ul class="sub-menu">';
+    echo '<li><a href="' . esc_url(home_url('/advertisements/')) . '">Advertisement</a></li>';
+    echo '<li><a href="' . esc_url(home_url('/advertise/')) . '">Sponsorship Packages</a></li>';
+    echo '</ul></li>';
     echo '<li><a href="' . esc_url(home_url('/reports/')) . '">Reports</a></li>';
     echo '<li><a href="' . esc_url(home_url('/contact/')) . '">Contact</a></li>';
     echo '</ul>';
@@ -503,7 +508,15 @@ function wdc_build_primary_menu(int $home_id, int $about_id, int $programs_id, i
     $add_custom('Language App', 'https://language.wakirike.org', $hub_id, '_blank');
     $add_custom('Wàkìrìkè Radio', 'https://radio.wakirike.org/', $hub_id, '_blank');
 
-    $add_page('Advertise', $advertise_id);
+    // Advertise dropdown parent (Advertisement + Sponsorship Packages)
+    $adverts_page_id = (int) (get_page_by_path('advertisements', OBJECT, 'page')->ID ?? 0);
+    $adv_hub_id = $add_custom('Advertise', home_url('/advertisements/'));
+    if ($adverts_page_id > 0) {
+        $add_page('Advertisement', $adverts_page_id, $adv_hub_id);
+    } else {
+        $add_custom('Advertisement', home_url('/advertisements/'), $adv_hub_id);
+    }
+    $add_page('Sponsorship Packages', $advertise_id, $adv_hub_id);
     // Tickets hidden for now — re-enable when next event launches
     $add_page('Reports', $reports_id);
     $add_page('Contact', $contact_id);

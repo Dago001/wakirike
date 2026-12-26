@@ -980,7 +980,8 @@ h1, h2, h3, h4, h5 {
   text-align: left;
 }
 
-.gallery-item.is-hidden {
+.gallery-item.is-hidden,
+.card.is-hidden {
   display: none;
 }
 

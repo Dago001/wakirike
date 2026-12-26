@@ -81,11 +81,12 @@
     });
   }
 
-  // Gallery category filter
+  // Gallery & Adverts category filter
   const filterBtns = document.querySelectorAll('[data-filter-btn]');
+  const filterItems = document.querySelectorAll('[data-filter-item], [data-gallery-item][data-cat]');
   const galleryItems = document.querySelectorAll('[data-gallery-item]');
 
-  if (filterBtns.length && galleryItems.length) {
+  if (filterBtns.length && filterItems.length) {
     filterBtns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         const target = btn.getAttribute('data-filter-btn');
@@ -96,7 +97,7 @@
         btn.classList.add('is-active');
         btn.setAttribute('aria-pressed', 'true');
 
-        galleryItems.forEach(function (item) {
+        filterItems.forEach(function (item) {
           const cat = item.getAttribute('data-cat');
           const show = target === 'all' || cat === target;
           item.classList.toggle('is-hidden', !show);

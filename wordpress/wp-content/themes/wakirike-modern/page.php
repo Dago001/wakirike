@@ -60,6 +60,40 @@ get_header();
               </div>
             </div>
         <?php endif; ?>
+
+        <?php
+        $digital_bios = function_exists('wdc_get_digital_leaders_bios') ? wdc_get_digital_leaders_bios() : [];
+        if (!empty($digital_bios)) :
+            ?>
+            <div style="margin-top:3.5rem; padding-top:3rem; border-top:1px solid var(--wdc-border);">
+              <div class="section-header">
+                <span class="eyebrow">Wakirike Digital</span>
+                <h2>Wakirike Digital Leaders &amp; Bios</h2>
+                <p>Meet the innovators and leaders powering Wakirike Online Radio, the Wakirike Language App, and the Wakirike Digital Platform.</p>
+              </div>
+              <div class="card-grid-3">
+                <?php foreach ($digital_bios as $person) : ?>
+                  <article class="card">
+                    <?php if (!empty($person['photo'])) : ?>
+                      <div class="card-media" style="aspect-ratio:4/3;">
+                        <img src="<?php echo esc_url($person['photo']); ?>" alt="<?php echo esc_attr($person['name']); ?>" style="object-position:top center;" loading="lazy">
+                        <?php if (!empty($person['role'])) : ?>
+                          <span class="card-tag"><?php echo esc_html($person['role']); ?></span>
+                        <?php endif; ?>
+                      </div>
+                    <?php endif; ?>
+                    <div class="card-body">
+                      <h3><?php echo esc_html($person['name']); ?></h3>
+                      <?php if (!empty($person['role']) && empty($person['photo'])) : ?>
+                        <span class="eyebrow" style="margin-bottom:0.5rem;"><?php echo esc_html($person['role']); ?></span>
+                      <?php endif; ?>
+                      <p style="white-space:pre-line;"><?php echo esc_html($person['bio']); ?></p>
+                    </div>
+                  </article>
+                <?php endforeach; ?>
+              </div>
+            </div>
+        <?php endif; ?>
       <?php endif; ?>
     </div>
   </section>

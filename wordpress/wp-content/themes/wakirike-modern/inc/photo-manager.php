@@ -75,7 +75,25 @@ function wdc_gallery_categories(): array {
  * @return array<int, array<string, string>>
  */
 function wdc_get_about_bios(): array {
-    $saved = get_option('wdc_about_bios', []);
+    return wdc_read_bios_option('wdc_about_bios');
+}
+
+/**
+ * Active About Us Wakirike Digital Leaders & Bios.
+ *
+ * @return array<int, array<string, string>>
+ */
+function wdc_get_digital_leaders_bios(): array {
+    return wdc_read_bios_option('wdc_digital_leaders_bios');
+}
+
+/**
+ * Shared reader for bio card options.
+ *
+ * @return array<int, array<string, string>>
+ */
+function wdc_read_bios_option(string $option_key): array {
+    $saved = get_option($option_key, []);
     if (!is_array($saved)) {
         return [];
     }
@@ -291,10 +309,37 @@ function wdc_render_photos_page(): void {
         }
     }
 
+    // 7. Handle Wakirike Digital Leaders & Bios Save
+    if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_digital_bios_nonce'])) {
+        if (wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['wdc_digital_bios_nonce'])), 'wdc_save_digital_bios')) {
+            $d_names  = isset($_POST['dbio_name']) && is_array($_POST['dbio_name']) ? wp_unslash($_POST['dbio_name']) : [];
+            $d_roles  = isset($_POST['dbio_role']) && is_array($_POST['dbio_role']) ? wp_unslash($_POST['dbio_role']) : [];
+            $d_photos = isset($_POST['dbio_photo']) && is_array($_POST['dbio_photo']) ? wp_unslash($_POST['dbio_photo']) : [];
+            $d_texts  = isset($_POST['dbio_text']) && is_array($_POST['dbio_text']) ? wp_unslash($_POST['dbio_text']) : [];
+            $clean    = [];
+            foreach ($d_names as $i => $n) {
+                $name  = sanitize_text_field((string) $n);
+                $photo = esc_url_raw(trim((string) ($d_photos[$i] ?? '')));
+                if ($name !== '' || $photo !== '') {
+                    $clean[] = [
+                        'name'  => $name,
+                        'role'  => sanitize_text_field((string) ($d_roles[$i] ?? '')),
+                        'photo' => $photo,
+                        'bio'   => sanitize_textarea_field((string) ($d_texts[$i] ?? '')),
+                    ];
+                }
+            }
+            update_option('wdc_digital_leaders_bios', $clean);
+            do_action('litespeed_purge_all');
+            $notice = 'Wakirike Digital Leaders & Bios saved and cache cleared! Open your About Us page to view.';
+        }
+    }
+
     $hero_slides   = wdc_get_hero_slides();
     $programs      = wdc_get_programs();
     $ad_cfg        = wdc_get_ad_popup_config();
     $about_bios    = wdc_get_about_bios();
+    $digital_bios  = wdc_get_digital_leaders_bios();
     $custom_photos = get_option('wdc_custom_gallery_items', []);
     if (!is_array($custom_photos)) {
         $custom_photos = [];
@@ -534,6 +579,43 @@ function wdc_render_photos_page(): void {
           </p>
         </form>
       </div>
+
+      <!-- SECTION 6: WAKIRIKE DIGITAL LEADERS & BIOS -->
+      <div class="wdc-admin-card">
+        <h2>6. About Us — Wakirike Digital Leaders &amp; Bios</h2>
+        <p class="description">Add leaders driving Wakirike Digital (Online Radio, Language App &amp; Website). Use <strong>↑ / ↓</strong> buttons or drag <strong>☰ Drag</strong> to reorder, then click <strong>Save Digital Leaders Bios</strong>.</p>
+        <form method="post">
+          <?php wp_nonce_field('wdc_save_digital_bios', 'wdc_digital_bios_nonce'); ?>
+          <div id="wdc-digital-bio-rows">
+            <?php foreach ($digital_bios as $person) : ?>
+              <div class="wdc-admin-row" data-slide-row>
+                <img class="wdc-admin-thumb" style="height:115px; object-position:top;" src="<?php echo esc_url($person['photo']); ?>" alt="" data-preview>
+                <div>
+                  <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px;">
+                    <input type="text" name="dbio_name[]" value="<?php echo esc_attr($person['name']); ?>" placeholder="Full Name">
+                    <input type="text" name="dbio_role[]" value="<?php echo esc_attr($person['role']); ?>" placeholder="Title / Role (e.g. Wakirike Digital Lead)">
+                  </div>
+                  <input type="url" name="dbio_photo[]" value="<?php echo esc_url($person['photo']); ?>" style="width:100%; margin-bottom:6px;" placeholder="Portrait Photo URL" data-url-input>
+                  <textarea name="dbio_text[]" rows="3" style="width:100%;" placeholder="Short biography..."><?php echo esc_textarea($person['bio']); ?></textarea>
+                </div>
+                <div style="display:flex; flex-direction:column; gap:6px; min-width:110px;">
+                  <span class="wdc-drag-handle" title="Drag to reorder">&#9776; Drag</span>
+                  <div class="wdc-move-group">
+                    <button type="button" class="button wdc-move-up" title="Move Up">&uarr;</button>
+                    <button type="button" class="button wdc-move-down" title="Move Down">&darr;</button>
+                  </div>
+                  <button type="button" class="button wdc-pick-media">Choose Photo</button>
+                  <button type="button" class="button button-link-delete wdc-remove-row">Remove</button>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+          <p style="margin-top:14px;">
+            <button type="button" class="button" id="wdc-add-digital-bio">+ Add Digital Leader / Bio</button>
+            <button type="submit" class="button button-primary" style="margin-left:8px;">Save Digital Leaders Bios</button>
+          </p>
+        </form>
+      </div>
     </div>
 
     <script>
@@ -577,7 +659,7 @@ function wdc_render_photos_page(): void {
       bindPickers(document);
 
       if ($.fn.sortable) {
-        $('#wdc-bio-rows, #wdc-hero-rows').sortable({
+        $('#wdc-bio-rows, #wdc-digital-bio-rows, #wdc-hero-rows').sortable({
           items: '[data-slide-row]',
           handle: '.wdc-drag-handle',
           axis: 'y',
@@ -631,6 +713,32 @@ function wdc_render_photos_page(): void {
         '</div>';
         var $el = $(html);
         $('#wdc-bio-rows').append($el);
+        bindPickers($el);
+      });
+
+      $('#wdc-add-digital-bio').on('click', function () {
+        var html = '<div class="wdc-admin-row" data-slide-row>' +
+          '<img class="wdc-admin-thumb" style="height:115px; object-position:top;" src="" alt="" data-preview>' +
+          '<div>' +
+            '<div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:6px;">' +
+              '<input type="text" name="dbio_name[]" value="" placeholder="Full Name">' +
+              '<input type="text" name="dbio_role[]" value="" placeholder="Title / Role">' +
+            '</div>' +
+            '<input type="url" name="dbio_photo[]" value="" style="width:100%; margin-bottom:6px;" placeholder="Click Choose Photo ->" data-url-input>' +
+            '<textarea name="dbio_text[]" rows="3" style="width:100%;" placeholder="Write biography here..."></textarea>' +
+          '</div>' +
+          '<div style="display:flex; flex-direction:column; gap:6px; min-width:110px;">' +
+            '<span class="wdc-drag-handle" title="Drag to reorder">&#9776; Drag</span>' +
+            '<div class="wdc-move-group">' +
+              '<button type="button" class="button wdc-move-up" title="Move Up">&uarr;</button>' +
+              '<button type="button" class="button wdc-move-down" title="Move Down">&darr;</button>' +
+            '</div>' +
+            '<button type="button" class="button wdc-pick-media">Choose Photo</button>' +
+            '<button type="button" class="button button-link-delete wdc-remove-row">Remove</button>' +
+          '</div>' +
+        '</div>';
+        var $el = $(html);
+        $('#wdc-digital-bio-rows').append($el);
         bindPickers($el);
       });
     })(jQuery);

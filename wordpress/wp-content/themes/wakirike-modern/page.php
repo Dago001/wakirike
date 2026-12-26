@@ -22,21 +22,11 @@ get_header();
 
   <section class="section">
     <div class="container">
-      <?php if (is_page(['about', 'about-us'])) : ?>
-        <div class="about-grid" style="margin-bottom:2.5rem; align-items:start;">
-          <div class="prose">
-            <?php the_content(); ?>
-          </div>
-          <div style="display:grid; gap:1rem;">
-            <div class="about-image-wrap">
-              <img src="<?php echo wdc_asset('images/about-secretariat.jpg'); ?>" alt="Wakirike Development Coalition Secretariat Handover">
-            </div>
-            <div class="about-image-wrap">
-              <img src="<?php echo wdc_asset('images/gallery-leadership-1.jpg'); ?>" alt="Wakirike Coalition Leadership Engagement">
-            </div>
-          </div>
-        </div>
+      <div class="prose">
+        <?php the_content(); ?>
+      </div>
 
+      <?php if (is_page(['about', 'about-us'])) : ?>
         <?php
         $about_bios = function_exists('wdc_get_about_bios') ? wdc_get_about_bios() : [];
         if (!empty($about_bios)) :
@@ -70,10 +60,6 @@ get_header();
               </div>
             </div>
         <?php endif; ?>
-      <?php else : ?>
-        <div class="prose">
-          <?php the_content(); ?>
-        </div>
       <?php endif; ?>
     </div>
   </section>

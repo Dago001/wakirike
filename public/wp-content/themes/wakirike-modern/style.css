@@ -1282,10 +1282,13 @@ h1, h2, h3, h4, h5 {
     top: 76px;
     left: 0;
     right: 0;
+    max-height: calc(100vh - 76px);
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
     background: #ffffff;
     border-bottom: 1px solid var(--wdc-border);
     box-shadow: var(--wdc-shadow-lg);
-    padding: 1.25rem;
+    padding: 1.25rem 1.25rem 5.5rem;
     flex-direction: column;
     align-items: stretch;
     gap: 0.75rem;
@@ -1302,17 +1305,32 @@ h1, h2, h3, h4, h5 {
   }
 
   .primary-nav li a {
-    display: block;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
     padding: 0.75rem 1rem;
   }
 
   .primary-nav ul.sub-menu {
     position: static;
-    display: flex;
+    display: none;
     box-shadow: none;
     border: none;
-    padding: 0 0 0 1rem;
+    padding: 0.2rem 0 0.35rem 1rem;
     background: transparent;
+  }
+
+  .primary-nav li:hover > ul.sub-menu,
+  .primary-nav li:focus-within > ul.sub-menu {
+    display: none;
+  }
+
+  .primary-nav li.is-sub-open > ul.sub-menu {
+    display: flex !important;
+  }
+
+  .primary-nav li.is-sub-open > a::after {
+    content: " ▴";
   }
 
   .hero {

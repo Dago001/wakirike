@@ -66,6 +66,19 @@
         primaryNav.classList.remove('is-open');
       }
     });
+
+    // Mobile dropdown toggle (e.g. Media Hub)
+    primaryNav.querySelectorAll('li.menu-item-has-children > a').forEach(function (link) {
+      link.addEventListener('click', function (e) {
+        if (window.innerWidth <= 768) {
+          e.preventDefault();
+          var parentLi = link.closest('li');
+          if (parentLi) {
+            parentLi.classList.toggle('is-sub-open');
+          }
+        }
+      });
+    });
   }
 
   // Gallery category filter

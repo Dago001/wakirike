@@ -28,7 +28,7 @@ $donate_href      = $wdc_donate_url !== '' ? $wdc_donate_url : home_url('/donate
 <!-- Wakirike Breathing Logo Page Transition Loader -->
 <div id="wdc-page-loader" class="wdc-page-loader is-visible" data-wdc-page-loader role="status" aria-live="polite" aria-label="Loading Wakirike Development Coalition">
   <div class="wdc-page-loader-inner">
-    <img class="wdc-page-loader-logo" src="<?php echo wdc_asset('images/logo-wakirike.png'); ?>" alt="Wakirike Development Coalition" width="240" height="84" decoding="sync">
+    <img class="wdc-page-loader-logo" src="<?php echo wdc_asset('images/logo-wakirike.png'); ?>" alt="Wakirike Development Coalition" width="155" height="54" decoding="sync">
     <span class="wdc-page-loader-bar" aria-hidden="true"><span></span></span>
   </div>
 </div>

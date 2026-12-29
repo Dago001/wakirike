@@ -49,6 +49,9 @@ $wdc_employment_url = get_theme_mod('wdc_employment_url', 'https://docs.google.c
           <li><a href="<?php echo esc_url(home_url('/news/')); ?>">News &amp; Events</a></li>
           <li><a href="https://language.wakirike.org" target="_blank" rel="noopener noreferrer">Language App &rarr;</a></li>
           <li><a href="https://radio.wakirike.org/" target="_blank" rel="noopener noreferrer">Wàkìrìkè Radio &rarr;</a></li>
+          <li><a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy Statement</a></li>
+          <li><a href="<?php echo esc_url(home_url('/cookie-policy/')); ?>">Cookie Policy</a></li>
+          <li><button type="button" class="footer-cookie-btn" data-cookie-open-modal>Manage Cookie Preferences</button></li>
         </ul>
       </div>
 
@@ -82,6 +85,13 @@ $wdc_employment_url = get_theme_mod('wdc_employment_url', 'https://docs.google.c
 
     <div class="footer-bottom">
       <span>&copy; <?php echo esc_html((string) date('Y')); ?> Wakirike Development Coalition. All rights reserved.</span>
+      <span class="footer-legal-links">
+        <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>">Privacy Statement</a>
+        <span aria-hidden="true">&bull;</span>
+        <a href="<?php echo esc_url(home_url('/cookie-policy/')); ?>">Cookie Policy</a>
+        <span aria-hidden="true">&bull;</span>
+        <button type="button" class="footer-cookie-btn" data-cookie-open-modal>Cookie Preferences</button>
+      </span>
       <span>Developed by <a href="https://giftdagogo-dev.vercel.app/" target="_blank" rel="noopener noreferrer" style="color:#8bf5b8; font-weight:600;">Gift Dagogo</a></span>
     </div>
   </div>

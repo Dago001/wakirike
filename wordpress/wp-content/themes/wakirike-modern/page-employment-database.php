@@ -30,8 +30,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_emp_nonce'])) {
             $skills        = sanitize_text_field(wp_unslash($_POST['emp_skills'] ?? ''));
             $linkedin      = esc_url_raw(wp_unslash($_POST['emp_linkedin'] ?? ''));
             $summary       = sanitize_textarea_field(wp_unslash($_POST['emp_summary'] ?? ''));
+            $consent_ok    = !empty($_POST['emp_privacy_consent']);
 
-            if ($full_name !== '' && is_email($email) && $phone !== '' && $qualification !== '' && $profession !== '') {
+            if (!$consent_ok) {
+                $form_error = 'Please confirm your data protection consent (NDPA 2023) before submitting your profile.';
+            } elseif ($full_name !== '' && is_email($email) && $phone !== '' && $qualification !== '' && $profession !== '') {
                 $post_id = wp_insert_post([
                     'post_title'   => $full_name,
                     'post_content' => $summary,
@@ -53,6 +56,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_emp_nonce'])) {
                     update_post_meta($post_id, '_wdc_status', $status);
                     update_post_meta($post_id, '_wdc_skills', $skills);
                     update_post_meta($post_id, '_wdc_linkedin', $linkedin);
+                    update_post_meta($post_id, '_wdc_privacy_consent_at', gmdate('c'));
                 }
 
                 $body = "New Wakirike Employment Database Registration\n\n"
@@ -208,6 +212,15 @@ get_header();
         <div class="form-row">
           <label for="emp_summary">Brief Work History &amp; Career Summary</label>
           <textarea id="emp_summary" name="emp_summary" rows="4" placeholder="Summarize your experience, notable achievements, and the types of job openings you are interested in..."></textarea>
+        </div>
+
+        <div class="wdc-consent-check">
+          <label for="emp_privacy_consent">
+            <input id="emp_privacy_consent" name="emp_privacy_consent" type="checkbox" value="1" required>
+            <span>
+              I consent to Wakirike Development Coalition securely storing and processing my personal and career information strictly for employment matching and empowerment opportunities in accordance with the <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>" target="_blank" rel="noopener">Privacy Statement (NDPA 2023)</a>. I understand I may request update or permanent deletion of my data at any time. *
+            </span>
+          </label>
         </div>
 
         <button class="btn btn-primary" type="submit">Submit to Employment Database</button>

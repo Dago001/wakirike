@@ -17,6 +17,7 @@ require_once get_template_directory() . '/inc/photo-manager.php';
 require_once get_template_directory() . '/inc/employment-db.php';
 require_once get_template_directory() . '/inc/members-db.php';
 require_once get_template_directory() . '/inc/adverts-events.php';
+require_once get_template_directory() . '/inc/cookie-consent.php';
 
 /**
  * Theme setup.

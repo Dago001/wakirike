@@ -25,8 +25,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_member_nonce'])) 
             $profession = sanitize_text_field(wp_unslash($_POST['m_profession'] ?? ''));
             $interest   = sanitize_text_field(wp_unslash($_POST['m_interest'] ?? ''));
             $notes      = sanitize_textarea_field(wp_unslash($_POST['m_notes'] ?? ''));
+            $consent_ok = !empty($_POST['m_privacy_consent']);
 
-            if ($full_name !== '' && is_email($email) && $phone !== '' && $category !== '') {
+            if (!$consent_ok) {
+                $form_error = 'Please confirm your data protection consent (NDPA 2023) before submitting your membership application.';
+            } elseif ($full_name !== '' && is_email($email) && $phone !== '' && $category !== '') {
                 $post_id = wp_insert_post([
                     'post_title'   => $full_name,
                     'post_content' => $notes,
@@ -44,6 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['wdc_member_nonce'])) 
                     update_post_meta($post_id, '_wdc_m_category', $category);
                     update_post_meta($post_id, '_wdc_m_profession', $profession);
                     update_post_meta($post_id, '_wdc_m_interest', $interest);
+                    update_post_meta($post_id, '_wdc_privacy_consent_at', gmdate('c'));
                 }
 
                 $body = "New Wakirike Development Coalition Membership Application\n\n"
@@ -176,6 +180,15 @@ get_header();
         <div class="form-row">
           <label for="m_notes">How Would You Like to Contribute? (Optional)</label>
           <textarea id="m_notes" name="m_notes" rows="4" placeholder="Tell us about your skills, ideas, or how you would like to support Wakirike Development Coalition..."></textarea>
+        </div>
+
+        <div class="wdc-consent-check">
+          <label for="m_privacy_consent">
+            <input id="m_privacy_consent" name="m_privacy_consent" type="checkbox" value="1" required>
+            <span>
+              I consent to Wakirike Development Coalition securely recording my membership details in the WDC Members Data Bank in accordance with the <a href="<?php echo esc_url(home_url('/privacy-policy/')); ?>" target="_blank" rel="noopener">Privacy Statement (NDPA 2023)</a>. *
+            </span>
+          </label>
         </div>
 
         <button class="btn btn-primary" type="submit">Submit Membership Application</button>
